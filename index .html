@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物化學期末刷題系統（全章節 235 題含解析）</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-2: #f0f4f9;
+    --border: #dfe6ef;
+    --text: #1f2937;
+    --muted: #5b6778;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f1;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --bad: #b91c1c;
+    --bad-bg: #fee2e2;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273549;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #2dd4bf;
+    --accent-soft: #134e4a;
+    --ok: #4ade80;
+    --ok-bg: #14532d;
+    --bad: #f87171;
+    --bad-bg: #7f1d1d;
+    --warn: #fbbf24;
+    --warn-bg: #451a03;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .brand { font-weight: 700; font-size: 16px; color: var(--accent); }
+  .brand small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 16px 14px 60px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .cat-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: transform .1s, border-color .15s;
+  }
+  .cat-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .cat-btn .title { font-weight: 700; font-size: 14px; }
+  .cat-btn .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .pill.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  [data-theme="dark"] .pill.active { color: #0f172a; }
+  .progress-wrap {
+    background: var(--surface-2);
+    border-radius: 999px;
+    height: 8px;
+    overflow: hidden;
+    margin: 10px 0 14px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width .25s ease;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .q-text {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 8px 0 14px;
+  }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    transition: background .15s, border-color .15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+  .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 600; }
+  .opt-btn.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+  .opt-key {
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .expl {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--surface-2);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .expl strong { color: var(--accent); }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .btn {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  [data-theme="dark"] .btn { color: #0f172a; }
+  .btn.secondary {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .stat-box {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .stat-box .num { font-size: 22px; font-weight: 800; color: var(--accent); }
+  .stat-box .lbl { font-size: 12px; color: var(--muted); }
+  .hidden { display: none !important; }
+  .search-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .footer-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    生物化學期末刷題系統
+    <small>醫學中醫 2A / 藥學 2F · 7 章節 235 題完整收錄</small>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <button class="icon-btn" id="homeBtn" onclick="goHome()">首頁</button>
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- HOME VIEW -->
+  <div id="homeView">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;font-size:18px;">選擇刷題模式</h2>
+        <div class="toolbar" style="margin:0;">
+          <button class="pill active" id="modePractice" onclick="setMode('practice')">練習模式（即時解析）</button>
+          <button class="pill" id="modeExam" onclick="setMode('exam')">模擬考模式（交卷算分）</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat-box"><div class="num" id="statTotal">235</div><div class="lbl">總題數</div></div>
+        <div class="stat-box"><div class="num" id="statWrong">0</div><div class="lbl">錯題本</div></div>
+        <div class="stat-box"><div class="num" id="statFav">0</div><div class="lbl">已收藏</div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <button class="btn" onclick="startRandom(20)">隨機 20 題</button>
+        <button class="btn" onclick="startRandom(50)">隨機 50 題</button>
+        <button class="btn secondary" onclick="startAll()">全部 235 題</button>
+        <button class="btn secondary" onclick="startWrong()">重刷錯題本</button>
+        <button class="btn secondary" onclick="startFav()">查看收藏題</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0;font-size:18px;">依章節練習（含完整解析）</h2>
+      <div class="cats" id="catGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:18px;">關鍵字搜尋題目</h2>
+      <input type="text" class="search-input" id="searchInput" placeholder="輸入關鍵字，例如：G6PD、PFK、CK-MB、Q循環、PLP..." oninput="renderSearch()">
+      <div id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- QUIZ VIEW -->
+  <div id="quizView" class="hidden">
+    <div class="card">
+      <div class="q-meta">
+        <span class="badge" id="qCat">章節</span>
+        <span id="qCounter">1 / 30</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="q-text" id="qText"></div>
+      <div class="opts" id="optsBox"></div>
+      <div class="expl hidden" id="explBox"></div>
+      <div class="nav-row">
+        <div style="display:flex;gap:8px;">
+          <button class="btn secondary" id="prevBtn" onclick="prevQ()">上一題</button>
+          <button class="btn secondary" id="favBtn" onclick="toggleFav()">☆ 收藏</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" id="nextBtn" onclick="nextQ()">下一題</button>
+          <button class="btn hidden" id="submitBtn" onclick="submitExam()">交卷看成績</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT VIEW -->
+  <div id="resultView" class="hidden">
+    <div class="card" style="text-align:center;">
+      <h2 style="margin:0 0 8px;">測驗結果</h2>
+      <div class="stats">
+        <div class="stat-box"><div class="num" id="resScore">0</div><div class="lbl">得分</div></div>
+        <div class="stat-box"><div class="num" id="resCorrect">0</div><div class="lbl">答對題數</div></div>
+        <div class="stat-box"><div class="num" id="resWrong">0</div><div class="lbl">答錯題數</div></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn" onclick="startWrong()">重刷錯題</button>
+        <button class="btn secondary" onclick="goHome()">回首頁</button>
+      </div>
+    </div>
+    <div id="reviewList"></div>
+  </div>
+
+  <div class="footer-note">資料來源：課程練習題 PDF（7 章節共 235 題含答案與解析）· 錯題與收藏自動儲存於本機瀏覽器</div>
+</div>
+
+<script>
+const QUESTIONS = [{"id": "ch1_carbs_1", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 1, "q": "D-葡萄糖與 D-果糖分子式相同（C₆H₁₂O₆），兩者的關係最正確的是：", "options": ["結構異構物：一個是醛醣、一個是酮醣", "鏡像異構物", "C2 表異構物", "異頭物"], "ans": "A", "expl": "葡萄糖含醛基（醛醣）、果糖含酮基（酮醣），官能基位置不同，是結構異構物，不是 epimer 或 anomer。上課強調這是國考會考的陷阱。"}, {"id": "ch1_carbs_2", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 2, "q": "胺基糖（amino sugar，例如葡萄糖胺）的胺基通常接在單醣的哪一個碳上？", "options": ["C1", "C2", "C4", "C6"], "ans": "B", "expl": "胺基糖是 C2 的 –OH 換成 –NH₂，國考考過；N-乙醯葡萄糖胺、胞壁酸、唾液酸都屬這一 類。"}, {"id": "ch1_carbs_3", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 3, "q": "D-葡萄糖與 D-甘露糖（mannose）只有 C2 的構型不同，兩者互為：", "options": ["鏡像異構物（enantiomers）", "異頭物（anomers）", "表異構物（epimers）", "結構異構物（醛醣與酮醣）"], "ans": "C", "expl": "只有一個不對稱碳構型不同 ＝ 表異構物。葡萄糖與甘露糖是 C2 表異構物，與半乳糖是 C4 表異構物。"}, {"id": "ch1_carbs_4", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 4, "q": "D-葡萄糖與 L-葡萄糖的關係是：", "options": ["表異構物", "異頭物", "椅型異構物", "鏡像異構物"], "ans": "D", "expl": "D 型與 L 型互為鏡像，所有不對稱碳都相反。"}, {"id": "ch1_carbs_5", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 5, "q": "果糖環化形成五員環時，其異頭碳是哪一個碳？", "options": ["C1", "C6", "C5", "C2"], "ans": "D", "expl": "果糖是酮醣，羰基在 C2，C2 和 C5 的 –OH 形成呋喃環，C2 成為異頭碳。"}, {"id": "ch1_carbs_6", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 6, "q": "單醣形成的五員環與六員環，分別稱為：", "options": ["吡喃醣（pyranose）與呋喃醣（furanose）", "呋喃醣（furanose）與吡喃醣（pyranose）", "半縮醛與半縮酮", "醛醣與酮醣"], "ans": "B", "expl": "五員環像 furan，叫呋喃醣；六員環像 pyran，叫吡喃醣。"}, {"id": "ch1_carbs_7", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 7, "q": "依 Haworth 投影的簡單規則，D 型糖的 α 異頭物，其異頭碳上的 –OH 朝向：", "options": ["環平面下方", "環平面上方", "與 C6 同側", "位於環平面內"], "ans": "A", "expl": "D 型糖：α 的異頭 OH 朝下、β 朝上；L 型相反。"}, {"id": "ch1_carbs_8", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 8, "q": "醛基被還原成 –OH 所得到的單醣衍生物（例如山梨糖醇、木糖醇）稱為：", "options": ["糖酸（sugar acid）", "去氧糖（deoxy sugar）", "糖醇（alditol）", "胺基糖（amino sugar）"], "ans": "C", "expl": "羰基還原成 –OH 得到糖醇（alditol），例如山梨糖醇、木糖醇，常做代糖。"}, {"id": "ch1_carbs_9", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 9, "q": "DNA 的組成糖 2-去氧-D-核糖屬於哪一類單醣衍生物？", "options": ["去氧糖", "糖醇", "糖酯", "糖苷"], "ans": "A", "expl": "2 號碳的 –OH 換成 –H，屬於去氧糖。"}, {"id": "ch1_carbs_10", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 10, "q": "唾液酸（sialic acid）是哪一個分子的 N-乙醯或 N-乙醇醯衍生物？", "options": ["胞壁酸（muramic acid）", "葡萄糖醛酸（glucuronic acid）", "神經胺酸（neuraminic acid）", "岩藻糖（fucose）"], "ans": "C", "expl": "唾液酸是神經胺酸（neuraminic acid）的 N-乙醯、N-乙醇醯衍生物。"}, {"id": "ch1_carbs_11", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 11, "q": "臨床上利用 Cu²⁺ 或 Ag⁺ 檢測葡萄糖，是利用葡萄糖的哪一個性質？", "options": ["葡萄糖帶負電", "葡萄糖有自由的異頭碳，具還原力", "葡萄糖能與碘形成複合物", "葡萄糖是酮醣"], "ans": "B", "expl": "有自由異頭碳的糖可把 Cu²⁺、Ag⁺ 還原，自己被氧化成糖酸，這是血糖檢測的基礎。"}, {"id": "ch1_carbs_12", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 12, "q": "單醣的異頭碳 –OH 與醇類脫水縮合，形成的鍵結稱為：", "options": ["胜肽鍵", "磷酸雙酯鍵", "糖苷鍵（glycosidic bond）", "雙硫鍵"], "ans": "C", "expl": "異頭碳 –OH 與醇脫水形成糖苷鍵（縮醛／縮酮），並保留 α 或 β 構型。"}, {"id": "ch1_carbs_13", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 13, "q": "下列雙醣與其結構的配對，何者錯誤？", "options": ["麥芽糖：Glc α(1→4) Glc", "乳糖：Gal β(1→4) Glc", "纖維二糖：Glc β(1→4) Glc", "異麥芽糖：Glc β(1→6) Glc"], "ans": "D", "expl": "異麥芽糖是 Glc α(1→6) Glc，不是 β。"}, {"id": "ch1_carbs_14", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 14, "q": "糖接在核苷酸的鹼基上，或接在蛋白質 Asn 的醯胺基上，這種鍵結稱為：", "options": ["O-糖苷鍵", "N-糖苷鍵", "S-糖苷鍵", "酯鍵"], "ans": "B", "expl": "接在氮上 ＝ N-糖苷鍵；接在 –OH 的氧上 ＝ O-糖苷鍵。"}, {"id": "ch1_carbs_15", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 15, "q": "紅黴素（erythromycin）、鏈黴素（streptomycin）在結構上的共同點是：", "options": ["都是多胜肽", "都是脂肪酸衍生物", "都含有以糖苷鍵連接的醣類", "都是核苷酸類似物"], "ans": "C", "expl": "許多抗生素含有以糖苷鍵連接的特殊醣類。"}, {"id": "ch1_carbs_16", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 16, "q": "乳糖不耐症病人喝牛奶後出現脹氣、腹瀉，最主要的原因是：", "options": ["對牛奶蛋白產生免疫反應", "小腸刷狀緣乳糖酶活性不足，未消化的乳糖進入大腸被細菌發酵", "胰臟分泌 α-澱粉酶不足", "肝臟無法代謝半乳糖"], "ans": "B", "expl": "乳糖酶不足 → 乳糖留在腸道拉水、被細菌發酵產氣。A 是牛奶蛋白過敏，是不同的病。"}, {"id": "ch1_carbs_17", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 17, "q": "下列哪一個是「結構型」多醣，而非儲存型多醣？", "options": ["幾丁質（chitin）", "直鏈澱粉（amylose）", "支鏈澱粉（amylopectin）", "肝醣（glycogen）"], "ans": "A", "expl": "幾丁質和纖維素是結構型多醣；澱粉和肝醣是儲存型多醣。"}, {"id": "ch1_carbs_18", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 18, "q": "一般植物澱粉中，直鏈澱粉與支鏈澱粉的比例大約是：", "options": ["直鏈 70–90%、支鏈 10–30%", "各占一半", "直鏈 10–30%、支鏈 70–90%", "幾乎全部是直鏈澱粉"], "ans": "C", "expl": "澱粉多半是 10–30% 直鏈澱粉、70–90% 支鏈澱粉。"}, {"id": "ch1_carbs_19", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 19, "q": "澱粉與肝醣都有分支。分支越多，越有利於快速釋出葡萄糖，主要原因是：", "options": ["分支點的 α(1→6) 鍵最容易被水解", "分支讓多醣變得更容易溶於水而被排出", "分支越多，還原端越多", "分支越多，非還原端越多，磷酸化酶可同時作用的位置越多"], "ans": "D", "expl": "磷酸化酶從非還原端切下葡萄糖-1-磷酸，分支越多、末端越多，釋放越快。"}, {"id": "ch1_carbs_20", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 20, "q": "關於 α-澱粉酶與 β-澱粉酶，下列何者正確？", "options": ["α-澱粉酶是外切酶，只從非還原端切下葡萄糖", "β-澱粉酶可以水解 α(1→6) 分支點", "兩者都只能切 α(1→4) 鍵，無法完全分解支鏈澱粉", "β-澱粉酶是內切酶，可在鏈中任意位置切斷"], "ans": "C", "expl": "α-澱粉酶是內切、β-澱粉酶是外切，兩者都只切 α(1→4)，分支點要靠去分支酶。"}, {"id": "ch1_carbs_21", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 21, "q": "肝醣與支鏈澱粉相比，最主要的差別是：", "options": ["肝醣的分支更密（每 8–12 個殘基一個分支）", "肝醣是 β(1→4) 鍵結", "肝醣沒有分支", "肝醣由果糖組成"], "ans": "A", "expl": "肝醣每 8–12 個殘基一個分支，支鏈澱粉每 12–30 個，肝醣分支更密、更適合快速動員。"}, {"id": "ch1_carbs_22", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 22, "q": "下列哪一個雙醣「不是」還原糖？", "options": ["蔗糖（sucrose）", "麥芽糖（maltose）", "乳糖（lactose）", "纖維二糖（cellobiose）"], "ans": "A", "expl": "蔗糖的葡萄糖 C1 與果糖 C2 兩個異頭碳都用來形成糖苷鍵，沒有自由異頭碳，所以不是還 原糖；上課要求打大星號，考過很多次。"}, {"id": "ch1_carbs_23", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 23, "q": "菊醣（inulin）可用來測量腎絲球過濾率，下列敘述何者正確？", "options": ["菊醣是葡萄糖以 α(1→4) 聚合而成", "菊醣在血中會被肝臟分解", "菊醣會與血漿蛋白結合，再由腎小管分泌", "菊醣是果糖聚合物，進入血流後不被分解，只經腎絲球過濾排出"], "ans": "D", "expl": "菊醣是果糖以 β(1→2) 聚合的果聚糖，不分解、不與蛋白結合，只經腎絲球過濾，所以清 除率可代表 GFR。"}, {"id": "ch1_carbs_24", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 24, "q": "醣胺聚醣（glycosaminoglycans, GAGs）的共同結構特徵是：", "options": ["具有高度分支的葡萄糖聚合物", "由重複雙醣組成的直鏈，含胺基糖且帶負電", "由單一種中性單醣組成", "一定與脂質共價結合"], "ans": "B", "expl": "GAG 是重複雙醣的直鏈，含胺基糖，且糖醛酸或硫酸根讓它帶負電。"}, {"id": "ch1_carbs_25", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 25, "q": "下列哪一種 GAG 沒有硫酸化？", "options": ["玻尿酸（hyaluronate）", "硫酸軟骨素（chondroitin sulfate）", "肝素（heparin）", "硫酸皮膚素（dermatan sulfate）"], "ans": "A", "expl": "玻尿酸是唯一沒有硫酸化的 GAG；硫酸角質素則是唯一沒有糖醛酸的 GAG。"}, {"id": "ch1_carbs_26", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 26, "q": "【營養藥妝班可跳過】肝素過量導致出血時，可用帶正電的哪一種物質中和？", "options": ["維生素 K", "抗凝血酶（antithrombin）", "魚精蛋白（protamine）", "玻尿酸"], "ans": "C", "expl": "魚精蛋白帶正電，靠電荷與高度負電的肝素結合而中和它。"}, {"id": "ch1_carbs_27", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 27, "q": "關節軟骨的 aggrecan 能像避震器一樣承受壓力，主要原因是：", "options": ["含大量疏水性胺基酸", "由纖維素纖維構成", "含有大量雙硫鍵", "硫酸化 GAG 帶大量負電荷，吸住 Na⁺ 與水分"], "ans": "D", "expl": "帶負電的 GAG 吸住 Na⁺ 與水，軟骨膨脹；受壓時水被擠出、放鬆後彈回。"}, {"id": "ch1_carbs_28", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 28, "q": "革蘭氏陰性菌與革蘭氏陽性菌細胞壁的比較，下列何者正確？", "options": ["陰性菌的肽聚糖層較厚，約 25 nm", "陰性菌有外膜，表面覆蓋脂多醣（LPS）", "陽性菌的肽聚糖夾在內膜與外膜之間", "兩者的細胞壁都沒有肽聚糖"], "ans": "B", "expl": "陰性菌肽聚糖薄（2–3 nm），夾在內外膜之間，外膜有 LPS；陽性菌肽聚糖厚（約 25 nm）、沒有外膜。"}, {"id": "ch1_carbs_29", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 29, "q": "黏蛋白（mucin）上大量的 O-連結醣鏈，是接在蛋白質的哪些胺基酸上？", "options": ["Ser 與 Thr", "Asn 與 Gln", "Lys 與 Arg", "Cys 與 Met"], "ans": "A", "expl": "O-連結接在 Ser、Thr 的 –OH；黏蛋白以 GalNAc 接在 Ser／Thr 上。"}, {"id": "ch1_carbs_30", "cat": "醣類與醣接合物", "source": "ch1_carbs", "num": 30, "q": "關於 ABO 血型抗原，下列何者正確？", "options": ["A 型抗原是在 H 抗原上加一個半乳糖（Gal）", "O 型的人沒有 H 抗原", "B 型抗原是在 H 抗原上加一個 N-乙醯半乳糖胺（GalNAc）", "A、B 抗原的差別在於末端接上的單醣不同"], "ans": "D", "expl": "A 型在 H 抗原上加 GalNAc，B 型加 Gal，O 型只有 H 抗原；差別在末端單醣。"}, {"id": "ch2_enzyme_1", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 1, "q": "下列哪一種調控酵素活性的方式，從刺激到產生效果所需的時間最長？", "options": ["受質濃度改變", "產物抑制", "共價修飾", "改變酵素的合成或分解速率"], "ans": "D", "expl": "改變酵素的量要經過基因表現與蛋白質合成或分解，需數小時到數天；其他三者立即到數 分鐘。"}, {"id": "ch2_enzyme_2", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 2, "q": "關於酶原（zymogen）的敘述，下列何者正確？", "options": ["酶原經磷酸化後即可活化，去磷酸化後恢復成酶原", "酶原經有限度的蛋白水解切斷胜肽鍵而活化，此活化不可逆", "酶原與活化酵素的胺基酸序列完全相同，只差在構形", "酶原活化需要異位活化劑持續結合才能維持活性"], "ans": "B", "expl": "酶原靠有限度的蛋白水解剪斷胜肽鍵而活化，剪斷的共價鍵接不回去，所以不可逆。A 描 述的是可逆磷酸化。"}, {"id": "ch2_enzyme_3", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 3, "q": "胰臟分泌的各種蛋白酶原中，哪一個酵素一旦活化，就能再去活化其他胰臟酶原，扮演「總開關」 的角色？", "options": ["Trypsin", "Pepsin", "Elastase", "Carboxypeptidase"], "ans": "A", "expl": "Trypsin 會活化 chymotrypsinogen、procarboxypeptidase、proelastase，也會活化更多 trypsinogen。"}, {"id": "ch2_enzyme_4", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 4, "q": "Trypsinogen 在小腸中最早是被下列哪一個酵素活化？", "options": ["Pepsin", "Chymotrypsin", "Enteropeptidase（腸激酶）", "Phosphorylase kinase"], "ans": "C", "expl": "小腸的腸激酶（enteropeptidase）先把 trypsinogen 剪成 trypsin，啟動整個連鎖反應。"}, {"id": "ch2_enzyme_5", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 5, "q": "Chymotrypsinogen 被 trypsin 在哪一個殘基處切開而成為 π-chymotrypsin？", "options": ["Leu13", "Arg15", "Tyr146", "Asn148"], "ans": "B", "expl": "Trypsin 在 Arg15 剪開成 π-chymotrypsin；Leu13、Tyr146、Asn148 是 π-chymotrypsin 自我消 化的位置。"}, {"id": "ch2_enzyme_6", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 6, "q": "下列哪一個是胃（而不是胰臟）所分泌的酶原？", "options": ["Pepsinogen", "Trypsinogen", "Proelastase", "Procarboxypeptidase"], "ans": "A", "expl": "Pepsinogen 由胃分泌；其餘三者都來自胰臟（Table 15.1）。"}, {"id": "ch2_enzyme_7", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 7, "q": "胰島素是由前驅物切割而來。下列敘述何者正確？", "options": ["Proinsulin 經磷酸化後成為胰島素", "胰島素活化屬於可逆的共價修飾", "Proinsulin 本身就具有完整的胰島素活性", "Proinsulin 是 86 個胺基酸的前驅物，切除 C-peptide 後成為有活性的胰島素"], "ans": "D", "expl": "Proinsulin 是 86 個胺基酸的前驅物，屬於「先做成前驅物、再剪開活化」的例子，不是磷 酸化，也不可逆。"}, {"id": "ch2_enzyme_8", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 8, "q": "關於同功酶（isozymes）的定義，下列何者正確？", "options": ["結構相同、催化不同反應的酵素", "結構不同、催化相同反應的酵素", "同一個酵素的磷酸化型與去磷酸化型", "同一個酵素的酶原型與活化型"], "ans": "B", "expl": "同功酶：胺基酸序列或次單元組成不同，但催化同一個反應；不同器官比例不同。"}, {"id": "ch2_enzyme_9", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 9, "q": "乳酸去氫酶（LDH）的同功酶中，以心臟含量最高的是哪一型？", "options": ["LDH1（H₄）", "LDH3（M₂H₂）", "LDH4（M₃H）", "LDH5（M₄）"], "ans": "A", "expl": "LDH1 ＝ H₄（heart），心臟最多。口訣「1 心 5 肝」。"}, {"id": "ch2_enzyme_10", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 10, "q": "LDH5 的次單元組成與主要分布為何？", "options": ["H₄；心臟", "M₂H₂；白血球", "M₁H₃；紅血球", "M₄；肝臟與骨骼肌"], "ans": "D", "expl": "LDH5 ＝ M₄，主要在肝臟與骨骼肌。"}, {"id": "ch2_enzyme_11", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 11, "q": "一位病人胸痛後就醫，下列哪一種酵素在血中上升最快、也最早回到正常？", "options": ["LDH", "HBDH", "CK-MB", "GPT（ALT）"], "ans": "C", "expl": "心肌梗塞後 CK-MB 最早上升（約 1–2 天達高峰）、2–3 天就回落；LDH、HBDH 較晚升、 持續較久。GPT 主要反映肝臟。"}, {"id": "ch2_enzyme_12", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 12, "q": "臨床常用的肝功能指標 GOT（AST）與 GPT（ALT），屬於哪一類酵素？", "options": ["激酶（kinase）", "去羧酶（decarboxylase）", "甲基轉移酶（methyltransferase）", "轉胺酶（transaminase）"], "ans": "D", "expl": "GOT／GPT 是轉胺酶，輔酶為 PLP（維生素 B6 衍生物）。"}, {"id": "ch2_enzyme_13", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 13, "q": "下列哪一項「不是」異位酵素（allosteric enzyme）的典型特徵？", "options": ["多為具有多個次單元的寡聚體", "v 對 [S] 作圖呈 S 形曲線", "完全遵守 Michaelis–Menten 動力學", "受質的結合具有協同性"], "ans": "C", "expl": "異位酵素呈 S 形曲線、具協同性，不遵守米氏動力學的雙曲線。"}, {"id": "ch2_enzyme_14", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 14, "q": "協同性（cooperativity）的意思是：", "options": ["一個活性位結合受質後，使其他活性位更容易結合受質", "兩種不同的酵素合作完成同一個反應", "抑制劑與受質競爭同一個活性位", "酵素與輔酶共同結合在活性位"], "ans": "A", "expl": "協同性：一個位點結合受質後，透過構形改變讓其他位點更容易結合。"}, {"id": "ch2_enzyme_15", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 15, "q": "描述異位酵素 S 形曲線時，用來代表「達到一半最大速率所需受質濃度」的參數是：", "options": ["kcat", "K₀.₅", "Ki", "Vmax/2"], "ans": "B", "expl": "S 形曲線不能用 Km 描述，改用 K₀.₅。"}, {"id": "ch2_enzyme_16", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 16, "q": "對一個異位酵素加入異位活化劑後，v 對 [S] 曲線最可能的變化是：", "options": ["曲線往右移，變得更 S 形", "曲線往左移，變得較接近雙曲線", "Vmax 變成零", "曲線形狀完全不變"], "ans": "B", "expl": "活化劑把平衡推向 R（高親和）狀態，曲線左移、變得較接近雙曲線；抑制劑則使曲線右 移、更 S 形。"}, {"id": "ch2_enzyme_17", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 17, "q": "當受質本身同時扮演調節分子的角色時，這種效應稱為：", "options": ["同向效應（homotropic effect）", "異向效應（heterotropic effect）", "前饋抑制（feed-forward inhibition）", "內部空間調控（intrasteric control）"], "ans": "A", "expl": "受質本身是調節分子 ＝ 同向（homotropic）效應；調節分子不同於受質 ＝ 異向 （heterotropic）效應。"}, {"id": "ch2_enzyme_18", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 18, "q": "代謝路徑的終產物回頭抑制路徑第一個酵素，這是哪一種調控？", "options": ["酶原活化", "同功酶切換", "回饋抑制，屬於異向異位調控", "前饋活化，屬於同向異位調控"], "ans": "C", "expl": "終產物和受質不同，所以是異向異位調控，屬於回饋抑制。"}, {"id": "ch2_enzyme_19", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 19, "q": "關於 MWC 對稱模型（concerted model）的敘述，下列何者正確？", "options": ["寡聚體中的所有次單元必須同時處於 R 或同時處於 T 狀態", "每個次單元可以各自獨立轉換構形，允許混合狀態", "配體的結合誘導次單元改變構形", "沒有受質時，R 狀態佔多數"], "ans": "A", "expl": "MWC 模型：所有次單元同時是 R 或同時是 T（保持對稱）；沒有受質時 T 佔多數；配體只 是選擇並穩定既有構形。"}, {"id": "ch2_enzyme_20", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 20, "q": "在 MWC 模型中，受質 S 主要與哪一種狀態結合？", "options": ["T 狀態", "只與酶原結合", "R 與 T 結合力相同", "R 狀態"], "ans": "D", "expl": "MWC 模型中 S 與 R 結合得比 T 緊很多；活化劑也結合 R，抑制劑結合 T。"}, {"id": "ch2_enzyme_21", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 21, "q": "KNF 順位模型（sequential model）與 MWC 模型最主要的差別是：", "options": ["KNF 模型不允許協同性", "KNF 模型認為配體只是選擇已存在的構形", "KNF 模型認為配體結合會誘導該次單元改變構形，並影響相鄰次單元", "KNF 模型要求所有次單元保持對稱"], "ans": "C", "expl": "KNF 模型：配體結合誘導（induced fit）該次單元變形，再影響相鄰次單元，允許混合狀 態，可解釋正、負協同性。"}, {"id": "ch2_enzyme_22", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 22, "q": "蛋白質激酶（protein kinase）在目標蛋白上加磷酸基時，最常修飾的胺基酸殘基是：", "options": ["Ser、Thr、Tyr", "Lys、Arg、His", "Asp、Glu、Asn", "Cys、Met、Trp"], "ans": "A", "expl": "有 –OH 側鏈的 Ser、Thr、Tyr 是磷酸化的位置。"}, {"id": "ch2_enzyme_23", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 23, "q": "將磷酸基從被磷酸化的酵素上移除的酵素稱為：", "options": ["蛋白質激酶（protein kinase）", "磷蛋白磷酸酶（phosphoprotein phosphatase）", "腺苷酸環化酶（adenylyl cyclase）", "腸激酶（enteropeptidase）"], "ans": "B", "expl": "激酶加磷酸、磷蛋白磷酸酶移除磷酸，兩者一加一減形成可逆開關。"}, {"id": "ch2_enzyme_24", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 24, "q": "關於蛋白激酶 A（PKA）活化的敘述，下列何者正確？", "options": ["cGMP 結合在 C 次單元上使其活化", "Ca²⁺ 結合在 R 次單元上使其活化", "AMP 結合在 C 次單元上使其活化", "cAMP 結合在 R 次單元上，釋出有活性的 C 次單元"], "ans": "D", "expl": "cAMP 結合 R 次單元 → R 放開 C → 單體的 C 次單元才有活性。"}, {"id": "ch2_enzyme_25", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 25, "q": "哺乳類的 PKA 在沒有 cAMP 時是 R₂C₂ 四聚體。要讓兩個 C 次單元完全釋放，總共需要結合幾個 cAMP？", "options": ["1", "2", "4", "8"], "ans": "C", "expl": "每個 R 次單元結合 2 個 cAMP，兩個 R 共 4 個。"}, {"id": "ch2_enzyme_26", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 26, "q": "下列共價修飾與被修飾胺基酸的配對，何者正確？", "options": ["ADP-核糖化：Tyr", "乙醯化：Lys", "甲基化：Cys", "腺苷醯化：Arg"], "ans": "B", "expl": "乙醯化修飾 Lys；ADP-核糖化修飾 Arg、甲基化修飾 Glu、腺苷醯化修飾 Tyr（Table 15.4）。"}, {"id": "ch2_enzyme_27", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 27, "q": "關於肝醣磷酸化酶（glycogen phosphorylase）b 型的異位調控，下列何者正確？", "options": ["被 ATP 活化、被 AMP 抑制", "被 glucose-6-P 活化", "被 AMP 活化、被 ATP 與 glucose-6-P 抑制", "完全不受異位調節"], "ans": "C", "expl": "AMP 代表能量不足 → 活化；ATP、G6P 代表能量與葡萄糖充足 → 抑制。"}, {"id": "ch2_enzyme_28", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 28, "q": "肝醣磷酸化酶由 b 型轉成 a 型，是由哪一個酵素催化？", "options": ["磷酸化酶激酶（phosphorylase kinase）", "磷蛋白磷酸酶 1（phosphoprotein phosphatase 1）", "肝醣合成酶（glycogen synthase）", "去分支酶（debranching enzyme）"], "ans": "A", "expl": "磷酸化酶激酶把 b 型磷酸化成 a 型；磷蛋白磷酸酶 1 做反向反應。"}, {"id": "ch2_enzyme_29", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 29, "q": "課本說「肝醣磷酸化酶的共價修飾勝過（trumps）異位調節」，最貼切的意思是：", "options": ["a 型完全沒有活性", "共價修飾必須在異位調節之後才會發生", "異位調節分子會使 a 型去磷酸化", "磷酸化後的 a 型活性高，且對 AMP、ATP 等異位調節分子不再敏感"], "ans": "D", "expl": "緊急需要能量時，荷爾蒙讓 GP 磷酸化成 a 型，a 型活性高，且不再理會 AMP、ATP、G6P 這些異位調節分子。"}, {"id": "ch2_enzyme_30", "cat": "酵素的調控機制", "source": "ch2_enzyme", "num": 30, "q": "腎上腺素活化肝醣分解的級聯反應中，下列順序何者正確？", "options": ["荷爾蒙 → PKA → 腺苷酸環化酶 → cAMP → 肝醣磷酸化酶", "荷爾蒙 → 肝醣磷酸化酶 → 磷酸化酶激酶 → PKA", "荷爾蒙 → cAMP → 腺苷酸環化酶 → 磷酸化酶激酶 → PKA", "荷爾蒙 → 腺苷酸環化酶 → cAMP → PKA → 磷酸化酶激酶 → 肝醣磷酸化酶"], "ans": "D", "expl": "荷爾蒙 → 腺苷酸環化酶 → cAMP → PKA → 磷酸化酶激酶 → 肝醣磷酸化酶 a，每一層都放 大訊號。"}, {"id": "ch3_glycolysis_1", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 1, "q": "糖解作用在細胞的哪個位置進行？", "options": ["粒線體基質", "細胞質", "粒線體內膜", "內質網"], "ans": "B", "expl": "糖解在細胞質進行，不需要氧氣。"}, {"id": "ch3_glycolysis_2", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 2, "q": "一分子葡萄糖經糖解作用變成兩分子丙酮酸，淨產物為何？", "options": ["2 ATP、2 NADH", "4 ATP、2 NADH", "2 ATP、2 FADH₂", "36 ATP"], "ans": "A", "expl": "投資 2 ATP、產生 4 ATP，淨 2 ATP；第 6 步產生 2 NADH（兩個 G3P 各一個）。"}, {"id": "ch3_glycolysis_3", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 3, "q": "糖解作用十個反應中，下列哪三個酵素催化不可逆、ΔG 很負的反應，也是主要調控點？", "options": ["Aldolase、enolase、triose phosphate isomerase", "Hexokinase、phosphoglucoisomerase、aldolase", "Hexokinase、phosphofructokinase、pyruvate kinase", "G3P dehydrogenase、phosphoglycerate kinase、enolase"], "ans": "C", "expl": "第 1、3、10 步（HK、PFK、PK）ΔG 很負（約 −33.9、−18.8、−23.0 kJ/mol），不可逆，是 調控點；其他步驟 ΔG 接近 0。"}, {"id": "ch3_glycolysis_4", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 4, "q": "糖解作用的 committed step（關鍵步驟）由哪一個酵素催化？", "options": ["Hexokinase", "Aldolase", "Pyruvate kinase", "Phosphofructokinase（PFK）"], "ans": "D", "expl": "PFK 是第二次 priming，也是 committed step，一旦 F6P 變成 F1,6BP 就確定走糖解。"}, {"id": "ch3_glycolysis_5", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 5, "q": "葡萄糖進入細胞後，主要靠哪一種修飾留在細胞內？", "options": ["磷酸化成葡萄糖-6-磷酸", "乙醯化", "醣基化", "甲基化"], "ans": "A", "expl": "G6P 帶負電、不能穿過細胞膜，等於把葡萄糖鎖在細胞內。國考考過。"}, {"id": "ch3_glycolysis_6", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 6, "q": "與 hexokinase I–III 相比，glucokinase（hexokinase IV）的特性為何？", "options": ["對葡萄糖的 Km 較低，主要在肌肉", "對葡萄糖的 Km 較高，主要在肝臟與胰臟 β 細胞", "只能磷酸化果糖", "存在於粒線體內"], "ans": "B", "expl": "Glucokinase 的 Km 高很多，要血糖高時才充分作用，在肝臟與 β 細胞扮演血糖感測器。"}, {"id": "ch3_glycolysis_7", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 7, "q": "為什麼糖解作用的主要調控點是第 3 步（PFK），而不是第 1 步？", "options": ["第 1 步是可逆反應", "第 1 步不需要 ATP", "第 1 步的產物 G6P 是多條代謝路徑的分支點，若在第 1 步阻斷會影響其他路徑", "PFK 是唯一需要鎂離子的酵素"], "ans": "C", "expl": "G6P 還要去合成肝醣、走五碳糖磷酸途徑等；在第 1 步關掉會連帶影響這些路徑，所以開 關放在第 3 步。"}, {"id": "ch3_glycolysis_8", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 8, "q": "下列哪一條路徑「不是」由葡萄糖-6-磷酸直接分出去的？", "options": ["五碳糖磷酸途徑", "經 G1P 合成肝醣", "繼續走糖解", "尿素循環"], "ans": "D", "expl": "G6P 可走糖解、經 G1P 合成肝醣、走五碳糖磷酸途徑；尿素循環是胺基酸代謝。"}, {"id": "ch3_glycolysis_9", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 9, "q": "Aldolase 把果糖-1,6-雙磷酸切成哪兩個三碳分子？", "options": ["丙酮酸與乳酸", "二羥丙酮磷酸（DHAP）與甘油醛-3-磷酸（G3P）", "1,3-BPG 與 3PG", "PEP 與 2PG"], "ans": "B", "expl": "Aldolase 把六碳的 F1,6BP 切成 DHAP 與 G3P。"}, {"id": "ch3_glycolysis_10", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 10, "q": "第一階段結束時，二羥丙酮磷酸（DHAP）要經過哪一個酵素轉成 G3P 才能繼續糖解？", "options": ["Phosphoglycerate mutase", "Enolase", "Triose phosphate isomerase", "Pyruvate kinase"], "ans": "C", "expl": "Triose phosphate isomerase 把 DHAP 轉成 G3P，第一階段共得 2 個 G3P。"}, {"id": "ch3_glycolysis_11", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 11, "q": "糖解作用中唯一產生 NADH 的反應是由哪一個酵素催化？", "options": ["Glyceraldehyde-3-phosphate dehydrogenase", "Phosphoglycerate kinase", "Enolase", "Hexokinase"], "ans": "A", "expl": "G3PDH 把 G3P 氧化成 1,3-BPG，同時把 NAD⁺ 還原成 NADH。"}, {"id": "ch3_glycolysis_12", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 12, "q": "糖解第二階段中，可直接把磷酸轉給 ADP 產生 ATP 的兩個高能分子是：", "options": ["G6P 與 F6P", "1,3-雙磷酸甘油酸（1,3-BPG）與磷酸烯醇丙酮酸（PEP）", "DHAP 與 G3P", "3PG 與 2PG"], "ans": "B", "expl": "1,3-BPG（第 7 步）與 PEP（第 10 步）是兩個高能分子，直接進行受質層次磷酸化。"}, {"id": "ch3_glycolysis_13", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 13, "q": "砷酸鹽（arsenate）中毒影響糖解的機轉為何？", "options": ["抑制 hexokinase，使葡萄糖無法磷酸化", "與 NAD⁺ 結合，使 NADH 無法生成", "取代磷酸被 G3PDH 利用，生成的產物自行水解，使第 7 步無法產生 ATP", "活化 PFK，使糖解過度進行"], "ans": "C", "expl": "砷酸結構像磷酸，生成 1-arseno-3-phosphoglycerate，會自行水解，跳過第 7 步，少產 ATP。"}, {"id": "ch3_glycolysis_14", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 14, "q": "第 7 步 phosphoglycerate kinase 的反應常被稱為：", "options": ["收支平衡（break-even）反應", "第一個 priming 反應", "關鍵步驟（committed step）", "異構化反應"], "ans": "A", "expl": "第 7 步產生的 2 ATP 剛好賺回第一階段投資的 2 ATP。"}, {"id": "ch3_glycolysis_15", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 15, "q": "【醫學中醫版】紅血球中 1,3-BPG 可經旁路轉成 2,3-BPG，這條旁路的特點是：", "options": ["產生額外的 ATP", "不產生 ATP，且 2,3-BPG 會降低血紅素對氧的親和力", "產生 NADPH", "只發生在肝細胞"], "ans": "B", "expl": "紅血球約含 4–5 mM 2,3-BPG；這條旁路不產生 ATP，2,3-BPG 降低血紅素對氧的親和力。"}, {"id": "ch3_glycolysis_16", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 16, "q": "氟離子（F⁻）會抑制糖解的哪一個酵素？", "options": ["Hexokinase", "Aldolase", "Pyruvate kinase", "Enolase"], "ans": "D", "expl": "氟離子與磷酸、二價陽離子形成類似過渡狀態的複合物，抑制 enolase。"}, {"id": "ch3_glycolysis_17", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 17, "q": "肌肉在劇烈運動缺氧時把丙酮酸轉成乳酸，最主要的目的是：", "options": ["產生更多 ATP", "再生 NAD⁺，讓 G3PDH 反應能繼續進行", "合成葡萄糖", "產生 CO₂"], "ans": "B", "expl": "第 6 步需要 NAD⁺；缺氧時 NADH 不能送進粒線體，靠 LDH 把丙酮酸還原成乳酸來再生 NAD⁺。"}, {"id": "ch3_glycolysis_18", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 18, "q": "酵母菌在缺氧下把丙酮酸轉成乙醇，過程中會釋放：", "options": ["CO₂", "O₂", "NH₃", "H₂S"], "ans": "A", "expl": "丙酮酸先脫羧成乙醛（放出 CO₂），再還原成乙醇。"}, {"id": "ch3_glycolysis_19", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 19, "q": "有氧狀態下，動物細胞的丙酮酸主要被轉成什麼，再進入檸檬酸循環？", "options": ["乳酸", "乙醇", "乙醯 CoA", "草醯乙酸"], "ans": "C", "expl": "有氧時丙酮酸進粒線體，經丙酮酸去氫酶複合體變成乙醯 CoA，再進檸檬酸循環。"}, {"id": "ch3_glycolysis_20", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 20, "q": "肝臟細胞攝取葡萄糖主要靠哪一種葡萄糖轉運蛋白？", "options": ["GLUT1", "GLUT3", "GLUT5", "GLUT2"], "ans": "D", "expl": "肝臟用 GLUT2，可大量雙向運送葡萄糖。"}, {"id": "ch3_glycolysis_21", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 21, "q": "骨骼肌與脂肪細胞中，受胰島素調控、會移到細胞膜上增加葡萄糖吸收的轉運蛋白是：", "options": ["GLUT4", "GLUT2", "SGLT1", "GLUT5"], "ans": "A", "expl": "GLUT4 受胰島素調控，在骨骼肌、心肌、脂肪細胞。"}, {"id": "ch3_glycolysis_22", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 22, "q": "下列哪一個是 PFK 最強的異位活化劑，也是切換糖解與糖質新生的關鍵分子？", "options": ["ATP", "Citrate", "果糖-2,6-雙磷酸（F2,6BP）", "葡萄糖-6-磷酸"], "ans": "C", "expl": "F2,6BP 是 PFK 最強的活化劑；它多時糖解開、糖質新生關。"}, {"id": "ch3_glycolysis_23", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 23, "q": "下列關於 PFK 異位調節的敘述，何者錯誤？", "options": ["AMP 活化 PFK", "Citrate 抑制 PFK", "ATP 同時是 PFK 的受質與異位抑制劑", "能量充足（ATP 多）時 PFK 活性上升"], "ans": "D", "expl": "能量充足時 ATP 抑制 PFK，活性下降；能量不足（AMP 多）時才上升。"}, {"id": "ch3_glycolysis_24", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 24, "q": "Pyruvate kinase 的前饋（feed-forward）活化劑是：", "options": ["Alanine", "果糖-1,6-雙磷酸（F1,6BP）", "Acetyl-CoA", "ATP"], "ans": "B", "expl": "上游產物 F1,6BP 活化下游的 pyruvate kinase，屬於前饋活化。"}, {"id": "ch3_glycolysis_25", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 25, "q": "Alanine 會抑制 pyruvate kinase，最合理的解釋是：", "options": ["Alanine 是 ATP 的前驅物", "Alanine 會與 Mg²⁺ 結合", "Alanine 帶負電", "丙酮酸接上胺基就是 alanine，alanine 多代表丙酮酸已經足夠"], "ans": "D", "expl": "Alanine 經轉胺作用可由丙酮酸生成，它多代表丙酮酸夠用，所以回頭抑制 PK。"}, {"id": "ch3_glycolysis_26", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 26, "q": "在肝臟中，荷爾蒙透過共價修飾調控糖解，下列何者正確？", "options": ["胰島素促使關鍵酵素去磷酸化，活化糖解", "升糖素促使關鍵酵素去磷酸化，活化糖解", "磷酸化一律使糖解酵素活化", "胰島素經 PKA 磷酸化 PFK 而抑制糖解"], "ans": "A", "expl": "糖解中「去磷酸化 ＝ 活化」；胰島素促使去磷酸化，升糖素經 cAMP–PKA 使其磷酸化而 抑制糖解。上課強調最常考。"}, {"id": "ch3_glycolysis_27", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 27, "q": "糖質新生要繞過糖解的三個不可逆步驟。下列配對何者錯誤？", "options": ["Hexokinase → glucose 6-phosphatase", "PFK → fructose 1,6-bisphosphatase", "Pyruvate kinase → pyruvate carboxylase ＋ PEP carboxykinase", "Aldolase → glucose 6-phosphatase"], "ans": "D", "expl": "Aldolase 是可逆反應，糖質新生直接沿用；glucose 6-phosphatase 取代的是 hexokinase。"}, {"id": "ch3_glycolysis_28", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 28, "q": "大量攝取果糖容易造成肝臟脂肪堆積，原因是果糖在肝臟的代謝：", "options": ["會被 PFK 強烈抑制", "只能走五碳糖磷酸途徑", "經果糖-1-磷酸與 aldolase B 進入糖解，繞過 PFK 管制點、不受調控", "完全不能進入糖解"], "ans": "C", "expl": "果糖在肝臟經果糖-1-磷酸、aldolase B 切成三碳分子，繞過 PFK，不受調控，容易大量轉 成脂肪。"}, {"id": "ch3_glycolysis_29", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 29, "q": "瓦氏效應（Warburg effect）是指：", "options": ["癌細胞即使氧氣充足，也大量進行糖解並產生乳酸", "癌細胞完全依賴氧化磷酸化", "正常細胞缺氧時停止糖解", "紅血球利用粒線體產生 ATP"], "ans": "A", "expl": "癌細胞即使有氧也大量糖解產生乳酸，並把葡萄糖分流去合成 NADPH 與核糖；臨床用 FDG-PET 追蹤。"}, {"id": "ch3_glycolysis_30", "cat": "糖解作用", "source": "ch3_glycolysis", "num": 30, "q": "【營養藥妝版】關於糖化終產物（AGEs）與甲基乙二醛，下列何者正確？", "options": ["糖與蛋白質的糖化一定需要酵素催化", "甲基乙二醛由糖解中的 PEP 產生", "甲基乙二醛主要修飾蛋白質上的 Ser、Thr", "身體靠 glyoxalase 系統（GLO1／GLO2 ＋ glutathione）清除甲基乙二醛"], "ans": "D", "expl": "糖化不需酵素；甲基乙二醛由 DHAP 產生、修飾 Cys、Arg、Lys，靠 glyoxalase 系統清除。"}, {"id": "ch4_gng_1", "cat": "糖質新生作用", "source": "ch4_gng", "num": 1, "q": "糖質新生作用主要在哪一個器官進行？", "options": ["肝臟", "骨骼肌", "腦", "心肌"], "ans": "A", "expl": "一夜空腹時約 90% 在肝臟、約 10% 在腎臟；禁食 48 小時以上腎臟約提供 40%（合記 p.128）。肌肉與腦不做糖質新生（G&G）。"}, {"id": "ch4_gng_2", "cat": "糖質新生作用", "source": "ch4_gng", "num": 2, "q": "人一天約消耗 160 g 葡萄糖，身體卻必須有糖質新生，最主要的原因是：", "options": ["腦只能用脂肪酸", "體液中的葡萄糖只有約 20 g，肝醣庫存也只有約 180–200 g", "肌肉可以把肝醣直接釋放成血糖", "紅血球可以自己合成葡萄糖"], "ans": "B", "expl": "體液葡萄糖約 20 g、肝醣約 180–200 g，只比一天用量多一點，所以必須能自己造糖 （G&G）。"}, {"id": "ch4_gng_3", "cat": "糖質新生作用", "source": "ch4_gng", "num": 3, "q": "糖質新生不是糖解的單純逆轉，原因為何？", "options": ["糖解整體 ΔG 約 −74 kJ/mol，直接逆轉會是正值；而且兩條路徑需要互惠調節", "糖解在粒線體進行", "糖質新生不需要任何能量", "糖解的十個反應都是可逆的"], "ans": "A", "expl": "糖解 ΔG −74 kJ/mol，逆轉不會自發；兩條路徑還需要互惠調節，避免同時進行（G&G）。"}, {"id": "ch4_gng_4", "cat": "糖質新生作用", "source": "ch4_gng", "num": 4, "q": "下列何者「不能」作為糖質新生的淨前驅物？", "options": ["乳酸", "甘油", "丙胺酸（alanine）", "偶數碳脂肪酸（如棕櫚酸）"], "ans": "D", "expl": "偶數碳脂肪酸只產生乙醯 CoA，經 TCA 後兩個碳以 CO₂ 離開，無法淨合成葡萄糖（G&G； 合記 p.129）。"}, {"id": "ch4_gng_5", "cat": "糖質新生作用", "source": "ch4_gng", "num": 5, "q": "下列哪一個胺基酸只能分解成乙醯 CoA 或乙醯乙酸，屬於生酮性、不能用來合成葡萄糖？", "options": ["Alanine", "Aspartate", "Leucine", "Glutamate"], "ans": "C", "expl": "Leucine 與 lysine 為生酮性胺基酸；其他胺基酸大多是生糖性（合記 p.129）。"}, {"id": "ch4_gng_6", "cat": "糖質新生作用", "source": "ch4_gng", "num": 6, "q": "糖質新生沿用糖解中哪幾個步驟？", "options": ["第 1–3 步", "第 2 步與第 4–9 步", "第 1、3、10 步", "第 5–10 步"], "ans": "B", "expl": "沿用第 2、4–9 步共 7 步；第 1、3、10 步由 4 個特有酵素取代（G&G）。"}, {"id": "ch4_gng_7", "cat": "糖質新生作用", "source": "ch4_gng", "num": 7, "q": "糖質新生要繞過糖解的三個不可逆步驟。下列配對何者錯誤？", "options": ["Hexokinase → glucose 6-phosphatase", "PFK-1 → fructose 1,6-bisphosphatase", "Pyruvate kinase → pyruvate carboxylase ＋ PEP carboxykinase", "Aldolase → glucose 6-phosphatase"], "ans": "D", "expl": "Aldolase 是可逆反應，糖質新生直接沿用；glucose 6-phosphatase 取代的是 hexokinase （G&G）。"}, {"id": "ch4_gng_8", "cat": "糖質新生作用", "source": "ch4_gng", "num": 8, "q": "丙酮酸羧化酶（pyruvate carboxylase）需要哪一種輔酶？", "options": ["硫胺素焦磷酸（TPP）", "生物素（biotin）", "磷酸吡哆醛（PLP）", "輔酶 Q"], "ans": "B", "expl": "以碳酸氫根為碳源的羧化反應需要生物素；生物素共價接在活性位 lysine 上（G&G）。"}, {"id": "ch4_gng_9", "cat": "糖質新生作用", "source": "ch4_gng", "num": 9, "q": "丙酮酸羧化酶的反應中，碳酸氫根（HCO₃⁻）如何被活化？", "options": ["被 NADH 還原", "與輔酶 A 結合", "由 ATP 磷酸化而活化，再把羧基轉到生物素上", "直接以 CO₂ 形式加到丙酮酸上，不需活化"], "ans": "C", "expl": "碳酸氫根需經 ATP 依賴的磷酸化活化，才能被丙酮酸碳陰離子攻擊；羧基先接到生物素再 轉給丙酮酸（G&G 圖 22.3）。"}, {"id": "ch4_gng_10", "cat": "糖質新生作用", "source": "ch4_gng", "num": 10, "q": "下列哪一個分子是丙酮酸羧化酶的異位活化劑？", "options": ["Acetyl-CoA", "AMP", "F2,6BP", "Alanine"], "ans": "A", "expl": "ATP 或 acetyl-CoA 多時，丙酮酸就進入糖質新生（G&G）。"}, {"id": "ch4_gng_11", "cat": "糖質新生作用", "source": "ch4_gng", "num": 11, "q": "粒線體內產生的草醯乙酸（OAA）要怎麼送到細胞質？", "options": ["經專一的 OAA 轉運蛋白直接運出", "先轉成乙醯 CoA 再運出", "不需要運出", "先還原成蘋果酸運出，再於細胞質氧化回 OAA"], "ans": "D", "expl": "OAA 不能穿過粒線體膜，必須先還原成 malate 運出，再氧化回 OAA（G&G 圖 22.4）。"}, {"id": "ch4_gng_12", "cat": "糖質新生作用", "source": "ch4_gng", "num": 12, "q": "PEP carboxykinase 把 OAA 轉成 PEP 需要大量能量，能量來源是：", "options": ["脫羧反應本身有利，加上 GTP 水解", "NADH 氧化", "ATP 水解成 AMP", "生物素水解"], "ans": "A", "expl": "能量來自兩個方面：脫羧作用是有利反應，以及 GTP 水解；這個 GTP 相當於一個 ATP （G&G）。"}, {"id": "ch4_gng_13", "cat": "糖質新生作用", "source": "ch4_gng", "num": 13, "q": "PEP carboxykinase 反應中釋放的 CO₂，來源是：", "options": ["葡萄糖的 C1", "丙酮酸羧化酶剛加上去的那個 CO₂", "乙醯 CoA 的羧基", "胺基酸的羧基"], "ans": "B", "expl": "PC 加到丙酮酸上的 CO₂，在 PEPCK 反應中又被移除（G&G）。"}, {"id": "ch4_gng_14", "cat": "糖質新生作用", "source": "ch4_gng", "num": 14, "q": "下列何者會「活化」fructose 1,6-bisphosphatase？", "options": ["AMP", "F2,6BP", "Citrate", "Acetyl-CoA"], "ans": "C", "expl": "Citrate 活化 FBP-1；AMP 與 F2,6BP 抑制它，與糖解的 PFK-1 剛好相反（G&G）。"}, {"id": "ch4_gng_15", "cat": "糖質新生作用", "source": "ch4_gng", "num": 15, "q": "關於 fructose 1,6-bisphosphatase 的調控，下列何者正確？", "options": ["F2,6BP 會增強 AMP 對它的抑制", "AMP 活化它", "它主要受共價修飾調控，不受異位調控", "只存在骨骼肌"], "ans": "A", "expl": "AMP 抑制 FBP-1，且這個抑制會被 F2,6BP 增強（G&G）。"}, {"id": "ch4_gng_16", "cat": "糖質新生作用", "source": "ch4_gng", "num": 16, "q": "在 glucose 6-phosphatase 系統中，負責把 G6P 送進內質網的是：", "options": ["GLUT2", "T2", "T3", "T1"], "ans": "D", "expl": "T1 把 G6P 送進 ER，酵素在 ER 內水解；T2、T3 分別把葡萄糖、Pi 送回細胞質；葡萄糖再 經 GLUT2 出細胞（G&G 圖 22.5）。"}, {"id": "ch4_gng_17", "cat": "糖質新生作用", "source": "ch4_gng", "num": 17, "q": "下列哪一組組織「不」進行糖質新生？", "options": ["肝臟與腎臟", "肌肉與腦", "肝臟與小腸", "腎皮質與肝臟"], "ans": "B", "expl": "只有肝、腎細胞的 ER 有 glucose 6-phosphatase；肌肉與腦不做糖質新生（G&G）。"}, {"id": "ch4_gng_18", "cat": "糖質新生作用", "source": "ch4_gng", "num": 18, "q": "Glucose 6-phosphatase 主要受哪一種方式調控？", "options": ["受質層級控制（G6P 多就做得多）", "被 AMP 異位抑制", "被 PKA 磷酸化活化", "被 citrate 異位活化"], "ans": "A", "expl": "Glucose 6-phosphatase 受受質層級控制，不是異位調控（G&G）。"}, {"id": "ch4_gng_19", "cat": "糖質新生作用", "source": "ch4_gng", "num": 19, "q": "第 Ia 型肝醣儲積症（缺乏 glucose 6-phosphatase）最典型的表現是：", "options": ["飯後高血糖", "白內障", "嚴重的空腹低血糖", "乳糖不耐"], "ans": "C", "expl": "糖質新生與肝醣分解做出的 G6P 都變不回游離葡萄糖，造成嚴重空腹低血糖；Ib 型為 translocase 缺陷（合記 p.132）。"}, {"id": "ch4_gng_20", "cat": "糖質新生作用", "source": "ch4_gng", "num": 20, "q": "從丙酮酸合成 1 分子葡萄糖，需要消耗：", "options": ["2 ATP", "6 ATP ＋ 6 GTP", "只需要 2 NADH", "4 ATP ＋ 2 GTP，另外氧化 2 NADH"], "ans": "D", "expl": "PC 2 ATP、PEPCK 2 GTP、phosphoglycerate kinase 逆向 2 ATP，共 6 個高能磷酸鍵，另外 G3PDH 逆向用掉 2 NADH（合記 p.132–133）。"}, {"id": "ch4_gng_21", "cat": "糖質新生作用", "source": "ch4_gng", "num": 21, "q": "關於 Cori 循環，下列何者正確？", "options": ["肌肉產生的乳酸送到肝臟，經糖質新生做成葡萄糖再送回肌肉", "肝臟產生的乳酸送到肌肉合成肝醣", "肌肉把丙胺酸送到肝臟合成尿素", "腦把乳酸送到腎臟排出"], "ans": "A", "expl": "劇烈運動時肌肉產生乳酸，肝臟 LDH 把它氧化回丙酮酸，再經糖質新生做成葡萄糖供肌肉 使用（G&G 圖 22.7）。"}, {"id": "ch4_gng_22", "cat": "糖質新生作用", "source": "ch4_gng", "num": 22, "q": "劇烈運動時肌肉把丙酮酸還原成乳酸，最主要的目的是：", "options": ["產生更多 ATP", "把 NADH 氧化回 NAD⁺，讓糖解繼續", "合成葡萄糖", "產生 CO₂"], "ans": "B", "expl": "缺氧時 NADH 累積，LDH 把丙酮酸還原成乳酸時重新氧化 NADH（G&G）。"}, {"id": "ch4_gng_23", "cat": "糖質新生作用", "source": "ch4_gng", "num": 23, "q": "空腹時脂肪酸 β-氧化產生大量乙醯 CoA，對肝臟丙酮酸的去向有何影響？", "options": ["活化丙酮酸去氫酶複合體", "抑制丙酮酸羧化酶", "活化丙酮酸羧化酶、抑制丙酮酸去氫酶複合體，丙酮酸轉向糖質新生", "沒有影響"], "ans": "C", "expl": "乙醯 CoA 活化 PC、抑制 PDHC，使丙酮酸從氧化轉向糖質新生（合記 p.133–134，圖 10.9）。"}, {"id": "ch4_gng_24", "cat": "糖質新生作用", "source": "ch4_gng", "num": 24, "q": "關於雙功能酵素 PFK-2／F-2,6-BPase，下列何者正確？", "options": ["它在肌肉中製造 F1,6BP", "製造與分解 F2,6BP 由同一個蛋白質完成：N 端為 PFK-2、C 端為 F-2,6-BPase", "它只能分解 F2,6BP", "它位在粒線體基質"], "ans": "B", "expl": "PFK-2 活性在 N 端、F-2,6-BPase 在 C 端（G&G 圖 22.10）。"}, {"id": "ch4_gng_25", "cat": "糖質新生作用", "source": "ch4_gng", "num": 25, "q": "肝臟中升糖素濃度升高時，下列何者正確？", "options": ["雙功能酵素去磷酸化，PFK-2 活化", "F2,6BP 濃度上升", "糖解加快、糖質新生減慢", "PKA 使雙功能酵素磷酸化，PFK-2 失活、F-2,6-BPase 活化，F2,6BP 下降"], "ans": "D", "expl": "升糖素 → cAMP → PKA 磷酸化雙功能酵素 → F2,6BP 下降 → 對 FBP-1 的抑制解除，糖質新 生加快（合記 p.131–132，圖 10.5）。"}, {"id": "ch4_gng_26", "cat": "糖質新生作用", "source": "ch4_gng", "num": 26, "q": "空腹時升糖素促進肝臟糖質新生，下列何者「錯誤」？", "options": ["降低 F2,6BP 濃度", "經 PKA 使肝臟 pyruvate kinase 磷酸化而失活", "提高 F2,6BP 濃度來活化 FBP-1", "經 CREB 增加 PEPCK 基因轉錄"], "ans": "C", "expl": "升糖素是降低 F2,6BP；F2,6BP 是 FBP-1 的抑制劑。其他三項是升糖素促進糖質新生的三個 方法（合記 p.133）。"}, {"id": "ch4_gng_27", "cat": "糖質新生作用", "source": "ch4_gng", "num": 27, "q": "下列何者「降低」PEPCK 的基因表現？", "options": ["胰島素", "升糖素", "皮質醇", "cAMP"], "ans": "A", "expl": "升糖素（經 CREB）與皮質醇增加 PEPCK 基因表現，胰島素則降低（合記 p.133）。"}, {"id": "ch4_gng_28", "cat": "糖質新生作用", "source": "ch4_gng", "num": 28, "q": "關於 metformin（二甲雙胍），下列敘述何者錯誤？", "options": ["促進周邊組織的葡萄糖轉運蛋白攝取葡萄糖", "增加胰島素受體表現與胰島素結合", "抑制肝臟的糖質新生與肝醣分解", "活化 PEPCK，增加肝臟葡萄糖輸出"], "ans": "D", "expl": "Metformin 會抑制肝臟糖質新生，不是活化 PEPCK（G&G）。"}, {"id": "ch4_gng_29", "cat": "糖質新生作用", "source": "ch4_gng", "num": 29, "q": "3-mercaptopicolinate 與 hydrazine 抑制哪一個糖質新生酵素？", "options": ["Pyruvate carboxylase", "PEP carboxykinase", "Fructose 1,6-bisphosphatase", "Glucose 6-phosphatase"], "ans": "B", "expl": "兩者抑制 PEP carboxykinase（G&G）。"}, {"id": "ch4_gng_30", "cat": "糖質新生作用", "source": "ch4_gng", "num": 30, "q": "綠原酸（chlorogenic acid）抑制糖質新生的作用點是：", "options": ["丙酮酸羧化酶的生物素", "PFK-2", "Glucose 6-phosphatase 系統的運送活性（不是酵素活性本身）", "乳酸脫氫酶"], "ans": "C", "expl": "綠原酸抑制 glucose 6-phosphatase 系統的運送活性，而不是酵素本身的活性（G&G）。"}, {"id": "ch5_tca_1", "cat": "三羧酸循環", "source": "ch5_tca", "num": 1, "q": "三羧酸循環（TCA cycle）主要在細胞的哪個位置進行？", "options": ["細胞質", "粒線體基質", "內質網", "粒線體膜間腔"], "ans": "B", "expl": "TCA 循環主要在粒線體基質進行，只有 succinate dehydrogenase 嵌在粒線體內膜；糖解才 在細胞質（依簡報；合記 p.120）。"}, {"id": "ch5_tca_2", "cat": "三羧酸循環", "source": "ch5_tca", "num": 2, "q": "丙酮酸去氫酶複合體（PDH）催化的總反應，產物為何？", "options": ["草醯乙酸 ＋ ADP ＋ Pi", "乳酸 ＋ NAD⁺", "乙醯輔酶 A ＋ CO₂ ＋ NADH ＋ H⁺", "乙醯輔酶 A ＋ CO₂ ＋ FADH₂"], "ans": "C", "expl": "Pyruvate ＋ CoA-SH ＋ NAD⁺ → Acetyl-CoA ＋ CO₂ ＋ NADH ＋ H⁺；FAD 只在 E3 內部傳遞電 子，最後交給 NAD⁺，淨產物是 NADH（依簡報；G&G）。A 是丙酮酸羧化酶的產物。"}, {"id": "ch5_tca_3", "cat": "三羧酸循環", "source": "ch5_tca", "num": 3, "q": "關於丙酮酸轉變成乙醯輔酶 A 的反應，下列何者正確？", "options": ["反應不可逆，在粒線體基質進行", "反應可逆，在細胞質進行", "需要生物素（biotin）當輔酶", "PDH 是 TCA 循環八個酵素中的第一個"], "ans": "A", "expl": "PDH 催化不可逆反應，位於粒線體基質；生物素用在羧化酶，不是脫羧酶（合記 p.127）。PDH 是連接糖解和 TCA 的橋樑，本身不屬於 TCA 循環（合記 p.120）。"}, {"id": "ch5_tca_4", "cat": "三羧酸循環", "source": "ch5_tca", "num": 4, "q": "PDH 複合體中，負責把乙醯基從硫辛醯胺轉給輔酶 A、形成 acetyl-CoA 的是哪一個酵素？", "options": ["E1（pyruvate dehydrogenase）", "E3（dihydrolipoyl dehydrogenase）", "PDH kinase", "E2（dihydrolipoyl transacetylase）"], "ans": "D", "expl": "E1 負責第 1、2 步（脫羧、羥乙基氧化並轉給硫辛醯胺），E2 負責第 3 步（乙醯基轉給 CoA），E3 負責第 4 步（再氧化硫辛醯胺，電子經 FAD 交給 NAD⁺）（依簡報；G&G 圖 19.4）。"}, {"id": "ch5_tca_5", "cat": "三羧酸循環", "source": "ch5_tca", "num": 5, "q": "PDH 的五個輔酶中，哪一個「不是」由維生素衍生而來？", "options": ["硫胺素焦磷酸（TPP）", "FAD", "硫辛醯胺（硫辛酸）", "輔酶 A"], "ans": "C", "expl": "除硫辛酸外，PDH 的輔酶都是維生素衍生物：TPP 來自硫胺素、FAD 來自核黃素、NAD 來 自菸鹼酸、CoA 來自泛酸（合記 p.121）。"}, {"id": "ch5_tca_6", "cat": "三羧酸循環", "source": "ch5_tca", "num": 6, "q": "下列輔酶與其維生素來源的配對，何者正確？", "options": ["輔酶 A — 泛酸（維生素 B₅）", "TPP — 核黃素（維生素 B₂）", "FAD — 菸鹼酸（維生素 B₃）", "NAD⁺ — 硫胺素（維生素 B₁）"], "ans": "A", "expl": "CoA 的前驅物是泛酸（B₅）；TPP 來自 B₁、FAD 來自 B₂、NAD⁺ 來自 B₃，B、C、D 都配錯 （依簡報；合記 p.121）。"}, {"id": "ch5_tca_7", "cat": "三羧酸循環", "source": "ch5_tca", "num": 7, "q": "硫辛醯胺（lipoamide）是以什麼方式連接在 PDH 的 E2 上？", "options": ["以酯鍵接在絲胺酸的羥基", "以雙硫鍵接在半胱胺酸", "非共價地鬆散結合", "硫辛酸的羧基與離胺酸（Lys）側鏈的 ε-胺基形成醯胺鍵"], "ans": "D", "expl": "硫辛酸經醯胺鍵與 Lys 的 ε-NH₂ 共價結合，成為 lipoyllysine，像擺動臂在活性中心之間傳 遞醯基與電子（依簡報；G&G）。"}, {"id": "ch5_tca_8", "cat": "三羧酸循環", "source": "ch5_tca", "num": 8, "q": "硫胺素焦磷酸（TPP）在 PDH 第一步中的關鍵作用是什麼？", "options": ["提供氫負離子（H⁻）還原丙酮酸", "C2 去質子化形成親核性的 ylide，攻擊丙酮酸羰基並協助脫羧", "與乙醯基形成硫酯鍵，把乙醯基交給 CoA", "直接把電子交給 NAD⁺"], "ans": "B", "expl": "TPP 噻唑環 C2 的酸性質子被移除形成 ylide，攻擊丙酮酸後脫去 CO₂，噻唑環穩定碳陰離子 中間物，形成 hydroxyethyl-TPP（依簡報；G&G 圖 19.5）。硫酯鍵是 CoA 與硫辛醯胺的工 作，交電子給 NAD⁺ 是 E3。"}, {"id": "ch5_tca_9", "cat": "三羧酸循環", "source": "ch5_tca", "num": 9, "q": "酒精濫用者因硫胺素缺乏出現 Wernicke-Korsakoff 症候群。腦細胞 ATP 不足，主要是哪一個酵素無 法正常運作？", "options": ["丙酮酸去氫酶複合體（PDH）", "檸檬酸合成酶（citrate synthase）", "琥珀酸去氫酶（succinate dehydrogenase）", "延胡索酸酶（fumarase） 二、TCA 循環的反應與能量（第 10–22 題）"], "ans": "A", "expl": "TPP 是 PDH（E1）的輔酶；硫胺素缺乏使 PDH 不活化，腦細胞無法經 TCA 循環產生足夠 ATP（合記 p.121）。其餘三個酵素不需要 TPP。"}, {"id": "ch5_tca_10", "cat": "三羧酸循環", "source": "ch5_tca", "num": 10, "q": "TCA 循環的八個酵素中，唯一嵌在粒線體內膜、同時也是電子傳遞鏈複合體 II 的是哪一個？", "options": ["Citrate synthase", "Aconitase", "Succinate dehydrogenase", "Malate dehydrogenase"], "ans": "C", "expl": "Succinate dehydrogenase 是 TCA 中唯一包埋在粒線體內膜的酵素，功能就是複合體 II， FADH₂ 的電子直接交給泛醌（依簡報；G&G；合記 p.124）。"}, {"id": "ch5_tca_11", "cat": "三羧酸循環", "source": "ch5_tca", "num": 11, "q": "TCA 循環每轉一圈放出的兩個 CO₂，分別來自哪兩個反應？", "options": ["Citrate synthase 與 aconitase", "Isocitrate dehydrogenase 與 α-ketoglutarate dehydrogenase complex", "Succinyl-CoA synthetase 與 succinate dehydrogenase", "Fumarase 與 malate dehydrogenase"], "ans": "B", "expl": "第 3 步 IDH 與第 4 步 α-KGDH 都是氧化脫羧，各放出一個 CO₂，也各產生一個 NADH（依簡 報；G&G）。"}, {"id": "ch5_tca_12", "cat": "三羧酸循環", "source": "ch5_tca", "num": 12, "q": "一個 acetyl-CoA 經 TCA 循環轉一圈，產物為何？", "options": ["3 CO₂ ＋ 4 NADH ＋ 1 GTP", "2 CO₂ ＋ 2 NADH ＋ 2 FADH₂ ＋ 1 ATP", "2 CO₂ ＋ 4 NADH ＋ 1 GTP", "2 CO₂ ＋ 3 NADH ＋ 1 FADH₂ ＋ 1 GTP（或 ATP）"], "ans": "D", "expl": "一圈：2 CO₂、3 NADH（IDH、α-KGDH、MDH）、1 FADH₂（succinate dehydrogenase）、1 GTP（succinyl-CoA synthetase；依同功酶也可能是 ATP）（依簡報；合記 p.125）。"}, {"id": "ch5_tca_13", "cat": "三羧酸循環", "source": "ch5_tca", "num": 13, "q": "TCA 循環中唯一的受質層次磷酸化（substrate-level phosphorylation）由哪個酵素催化？", "options": ["Isocitrate dehydrogenase", "α-Ketoglutarate dehydrogenase complex", "Succinyl-CoA synthetase", "Malate dehydrogenase"], "ans": "C", "expl": "琥珀醯輔酶 A 是高能硫酯，succinyl-CoA synthetase（succinate thiokinase）利用它斷裂的能 量把 GDP 磷酸化成 GTP，是 TCA 循環唯一的受質層次磷酸化（G&G）。"}, {"id": "ch5_tca_14", "cat": "三羧酸循環", "source": "ch5_tca", "num": 14, "q": "檸檬酸要先經 aconitase 異構化成異檸檬酸，主要原因是什麼？", "options": ["檸檬酸是三級醇，不易氧化；轉成二級醇的異檸檬酸才容易被氧化", "檸檬酸無法留在粒線體內", "這一步要產生 GTP", "這一步要放出第一個 CO₂"], "ans": "A", "expl": "檸檬酸是三級醇，要直接氧化就得斷 C–C 鍵；aconitase 先脫水再加水，把它變成二級醇的 異檸檬酸，下一步才好氧化（依簡報；G&G）。第一個 CO₂ 在下一步 IDH 才放出。"}, {"id": "ch5_tca_15", "cat": "三羧酸循環", "source": "ch5_tca", "num": 15, "q": "蘋果酸去氫酶（MDH）反應的 ΔG°′ 約 +29.7 kJ/mol，卻仍能朝草醯乙酸方向進行。主要原因是什 麼？", "options": ["這一步直接耦合 ATP 水解", "下一步 citrate synthase 的 ΔG 大負值不斷消耗草醯乙酸，把反應「拉」過去", "FADH₂ 提供這一步所需的能量", "細胞質的 NADH 不斷進入粒線體推動反應"], "ans": "B", "expl": "MDH 很吸能，所以粒線體基質的草醯乙酸濃度很低；但 citrate synthase 的大負 ΔG 把草醯 乙酸拉走，使 MDH 反應持續往前（G&G；合記 p.124）。"}, {"id": "ch5_tca_16", "cat": "三羧酸循環", "source": "ch5_tca", "num": 16, "q": "依 TCA 循環各步的自由能表，哪三步在粒線體條件下 ΔG 是很大的負值、也是主要的調控點？", "options": ["Aconitase、succinate dehydrogenase、fumarase", "Succinyl-CoA synthetase、succinate dehydrogenase、malate dehydrogenase", "Citrate synthase、aconitase、malate dehydrogenase", "Citrate synthase、isocitrate dehydrogenase、α-ketoglutarate dehydrogenase"], "ans": "D", "expl": "ΔG 分別為 −53.9、−17.5、−43.9 kJ/mol，其餘幾步接近平衡（ΔG ≈ 0 或 +0.8）；大負值的 三步就是主要調控點（依簡報；G&G 表 19.1）。"}, {"id": "ch5_tca_17", "cat": "三羧酸循環", "source": "ch5_tca", "num": 17, "q": "關於 α-酮戊二酸去氫酶複合體（α-KGDH）的敘述，下列何者錯誤？", "options": ["需要生物素作為輔酶", "使用 TPP、lipoamide、CoA、FAD、NAD⁺ 五個輔酶", "產物琥珀醯輔酶 A 是高能硫酯", "受產物 NADH 與 succinyl-CoA 抑制"], "ans": "A", "expl": "α-KGDH 和 PDH 是「雙胞胎」，用同樣五個輔酶，沒有生物素；產物 succinyl-CoA 是高能 硫酯；NADH、succinyl-CoA 產物抑制，AMP 活化（依簡報；G&G 圖 19.18；合記 p.123）。"}, {"id": "ch5_tca_18", "cat": "三羧酸循環", "source": "ch5_tca", "num": 18, "q": "亞砷酸鹽〔arsenite，As(III)〕抑制 PDH 與 α-KGDH，它結合的是什麼？", "options": ["E1 上的 TPP", "E3 上的 FAD", "E2 上還原態硫辛醯基的兩個相鄰 –SH", "輔酶 A 的腺嘌呤部分"], "ans": "C", "expl": "亞砷酸鹽與相鄰的硫醇基結合，包括還原態的硫辛醯基；PDH 與 α-KGDH 的硫辛醯基接在 E2，不是 E3（依簡報；合記 p.122）。"}, {"id": "ch5_tca_19", "cat": "三羧酸循環", "source": "ch5_tca", "num": 19, "q": "承上題，臨床上用 dimercaprol（BAL，二巰基丙醇）治療砷中毒，其作用原理為何？", "options": ["活化 PDH kinase", "補充 TPP", "取代 NAD⁺ 接受電子", "以本身的兩個 –SH 螯合砷，釋放出酵素的雙硫醇基"], "ans": "D", "expl": "BAL 含兩個 –SH，可和砷形成螯合物，把砷從 E2 的硫辛醯基上搶走，酵素的雙硫醇基被釋 放出來（依簡報）。"}, {"id": "ch5_tca_20", "cat": "三羧酸循環", "source": "ch5_tca", "num": 20, "q": "一分子葡萄糖經糖解、丙酮酸氧化與兩圈 TCA 循環，合計產生多少還原態輔酶與 ATP 當量（氧化 磷酸化之前）？", "options": ["8 NADH ＋ 2 FADH₂ ＋ 2 ATP", "10 NADH ＋ 2 FADH₂ ＋ 4 ATP 當量", "12 NADH ＋ 2 FADH₂ ＋ 2 ATP", "6 NADH ＋ 2 FADH₂ ＋ 4 ATP 當量"], "ans": "B", "expl": "糖解 2 NADH ＋ 2 ATP；PDH ×2 得 2 NADH；TCA ×2 得 6 NADH ＋ 2 FADH₂ ＋ 2 GTP。合計 10 NADH ＋ 2 FADH₂ ＋ 4 個 ATP 當量（依簡報；G&G）。D 漏掉了糖解與 PDH 的 NADH。"}, {"id": "ch5_tca_21", "cat": "三羧酸循環", "source": "ch5_tca", "num": 21, "q": "依 G&G 第 20 章，以 NADH ≈ 2.7、FADH₂ ≈ 1.6 ATP 計算，若細胞質 NADH 經蘋果酸－天冬胺酸穿 梭進入粒線體，每個葡萄糖約可產生多少 ATP？", "options": ["30", "32.0", "34.2", "38"], "ans": "C", "expl": "蘋果酸－天冬胺酸穿梭約 34.2 ATP；甘油磷酸穿梭約 32.0 ATP（G&G 第 20 章表 20.3）。 38 是第 19 章用 NADH ≈ 3、FADH₂ ≈ 2 算出的最大值（G&G）。"}, {"id": "ch5_tca_22", "cat": "三羧酸循環", "source": "ch5_tca", "num": 22, "q": "葡萄糖完全氧化成 CO₂，屬於幾個電子的氧化？", "options": ["24 個", "16 個", "12 個", "8 個 三、碳原子去向、生化功能與回補反應（第 23–29 題）"], "ans": "A", "expl": "糖解 4 e⁻（2 NADH）＋ 兩個丙酮酸經 PDH 4 e⁻ ＋ 兩圈 TCA 16 e⁻ ＝ 24 e⁻（依簡報； G&G）。16 只是兩圈 TCA 的部分。"}, {"id": "ch5_tca_23", "cat": "三羧酸循環", "source": "ch5_tca", "num": 23, "q": "以 ¹⁴C 標記 acetyl-CoA 乙醯基的羰基碳，這個標記碳會在什麼時候以 CO₂ 形式放出？", "options": ["第一圈的 isocitrate dehydrogenase 那一步", "第一圈的 α-ketoglutarate dehydrogenase 那一步", "永遠不會以 CO₂ 放出", "第二圈"], "ans": "D", "expl": "第一圈放出的兩個 CO₂ 來自草醯乙酸原有的碳，不是新進來的乙醯基；羰基碳第一圈完整 保留，第二圈才放出（依簡報；G&G 圖 19.15）。"}, {"id": "ch5_tca_24", "cat": "三羧酸循環", "source": "ch5_tca", "num": 24, "q": "若標記的是 acetyl-CoA 的甲基碳（methyl carbon），第三圈會放出原始標記的多少？", "options": ["0%", "50%", "25%", "100%"], "ans": "B", "expl": "甲基碳在第 1–2 圈不會以 CO₂ 放出；第 3 圈放出 50%，第 4 圈再放出 25%，之後每圈放出 剩餘標記的一半（依簡報；G&G）。"}, {"id": "ch5_tca_25", "cat": "三羧酸循環", "source": "ch5_tca", "num": 25, "q": "TCA 循環中間產物可作為生合成的前驅物。下列配對何者錯誤？", "options": ["α-酮戊二酸 → 轉胺成麩胺酸", "檸檬酸 ＋ 甘胺酸 → 紫質（porphyrins）", "草醯乙酸 → 轉胺成天冬胺酸", "檸檬酸運出粒線體 → 細胞質 acetyl-CoA → 脂肪酸"], "ans": "B", "expl": "紫質是由「琥珀醯輔酶 A ＋ 甘胺酸」開始合成的，在動物中紫質大部分的碳來自琥珀醯 輔酶 A；其餘配對正確（依簡報；G&G 圖 19.16）。"}, {"id": "ch5_tca_26", "cat": "三羧酸循環", "source": "ch5_tca", "num": 26, "q": "在哺乳類，最重要的回補（anaplerotic）酵素是哪一個？", "options": ["PEP carboxylase", "PEP carboxykinase", "Malic enzyme", "Pyruvate carboxylase"], "ans": "D", "expl": "Pyruvate carboxylase 把丙酮酸羧化成草醯乙酸，是最重要的回補酵素，位於動物細胞的粒 線體（依簡報；G&G）。PEP carboxylase 動物沒有；PEPCK 方向不對。"}, {"id": "ch5_tca_27", "cat": "三羧酸循環", "source": "ch5_tca", "num": 27, "q": "Pyruvate carboxylase 對下列哪一個分子有絕對的異位需求（異位活化劑）？", "options": ["Acetyl-CoA", "Citrate", "AMP", "NADH"], "ans": "A", "expl": "Acetyl-CoA 多到超過草醯乙酸的供應時，會異位活化 PC，增加草醯乙酸，讓多出來的 acetyl-CoA 能進入 TCA 循環（G&G；依簡報）。"}, {"id": "ch5_tca_28", "cat": "三羧酸循環", "source": "ch5_tca", "num": 28, "q": "關於 PEP carboxylase（PEPC）與 PEP carboxykinase（PEPCK）的比較，下列何者正確？", "options": ["PEPC 主要存在動物肝臟，負責糖質新生", "PEPCK 以 HCO₃⁻ 為受質，產物是草醯乙酸與 Pi", "PEPC 存在於酵母、細菌與高等植物，動物沒有", "PEPCK 與 CO₂ 結合很緊密，所以很適合當回補反應"], "ans": "C", "expl": "PEPC（PEP ＋ HCO₃⁻ → OAA ＋ Pi）存在酵母、細菌、高等植物，動物沒有；PEPCK（OAA ＋ GTP ⇌ PEP ＋ GDP ＋ CO₂）與 CO₂ 結合很弱、與 OAA 結合很緊，所以傾向生成 PEP，方 向不對（依簡報；G&G）。"}, {"id": "ch5_tca_29", "cat": "三羧酸循環", "source": "ch5_tca", "num": 29, "q": "奇數碳脂肪酸、纈胺酸與異白胺酸可經丙醯輔酶 A 轉成琥珀醯輔酶 A，回補 TCA 循環。這條路徑 需要哪兩種維生素相關輔因子？", "options": ["TPP 與 FAD", "NAD⁺ 與 PLP", "生物素（propionyl-CoA carboxylase）與維生素 B₁₂（methylmalonyl-CoA mutase）", "泛酸與菸鹼酸 四、調控與乙醛酸循環（第 30–35 題）"], "ans": "C", "expl": "丙醯輔酶 A 經需生物素的 propionyl-CoA carboxylase 變成甲基丙二醯輔酶 A，再經需維生素 B₁₂ 的 methylmalonyl-CoA mutase 變成琥珀醯輔酶 A（依簡報；合記 p.219）。"}, {"id": "ch5_tca_30", "cat": "三羧酸循環", "source": "ch5_tca", "num": 30, "q": "下列哪一種情況會使 PDH 複合體被磷酸化而趨向不活化？", "options": ["粒線體內 NADH／NAD⁺ 與 acetyl-CoA／CoA 比值上升", "丙酮酸濃度上升", "肌肉收縮時 Ca²⁺ 上升", "ADP 增加"], "ans": "A", "expl": "高 ATP／ADP、NADH／NAD⁺、acetyl-CoA／CoA 活化 PDH kinase，把 E1α 的絲胺酸磷酸 化，PDH 關閉；丙酮酸與 ADP 抑制 PDK，Ca²⁺ 活化 PDH phosphatase，都使 PDH 趨向活化 （依簡報；G&G；合記 p.122）。"}, {"id": "ch5_tca_31", "cat": "三羧酸循環", "source": "ch5_tca", "num": 31, "q": "異檸檬酸去氫酶（isocitrate dehydrogenase）的調控，下列何者正確？", "options": ["ATP 是它的異位活化劑", "NADH 是它的異位活化劑", "AMP 是它的抑制劑", "ADP 活化它；ATP 與 NADH 抑制它"], "ans": "D", "expl": "IDH 被 ADP 異位活化（ADP 讓它對異檸檬酸的 Km 降低 10 倍），被 ATP、NADH 抑制 （G&G 圖 19.18；合記 p.123）。簡報與合記另列 Ca²⁺ 為活化劑。"}, {"id": "ch5_tca_32", "cat": "三羧酸循環", "source": "ch5_tca", "num": 32, "q": "依簡報與 G&G 圖 19.18，下列哪一組都是檸檬酸合成酶（citrate synthase）的抑制劑？", "options": ["AMP、ADP", "Ca²⁺、ADP", "Acetyl-CoA、NAD⁺", "ATP、NADH、succinyl-CoA"], "ans": "D", "expl": "Citrate synthase 被 ATP、NADH、succinyl-CoA 抑制，並受受質（草醯乙酸、acetyl-CoA）供 應量控制（依簡報；G&G 圖 19.18）。AMP、ADP 是能量不足的訊號，不會抑制它。"}, {"id": "ch5_tca_33", "cat": "三羧酸循環", "source": "ch5_tca", "num": 33, "q": "乙醛酸循環（glyoxylate cycle）中，讓碳骨架不以 CO₂ 流失的兩個關鍵酵素是？", "options": ["Citrate synthase 與 aconitase", "Isocitrate lyase 與 malate synthase", "Pyruvate carboxylase 與 PEP carboxykinase", "Succinate dehydrogenase 與 fumarase"], "ans": "B", "expl": "Isocitrate lyase 把異檸檬酸切成琥珀酸＋乙醛酸，malate synthase 再把乙醛酸與第二個 acetyl-CoA 縮合成蘋果酸，繞過 TCA 中兩個放 CO₂ 的步驟（依簡報；G&G 圖 19.22）。"}, {"id": "ch5_tca_34", "cat": "三羧酸循環", "source": "ch5_tca", "num": 34, "q": "哺乳類為什麼不能由偶數碳脂肪酸產生的 acetyl-CoA 淨合成葡萄糖？", "options": ["哺乳類沒有 pyruvate carboxylase", "哺乳類不能進行 β-氧化", "哺乳類沒有具功能的乙醛酸循環；acetyl-CoA 的兩個碳在 TCA 中等量以 CO₂ 離開", "哺乳類沒有 PEP carboxykinase"], "ans": "C", "expl": "哺乳類沒有具功能的乙醛酸循環，acetyl-CoA 進入 TCA 只能被氧化成 CO₂，無法淨增加草 醯乙酸來做糖；例外是甘油與奇數碳脂肪酸的丙醯輔酶 A 部分（依簡報；G&G）。"}, {"id": "ch5_tca_35", "cat": "三羧酸循環", "source": "ch5_tca", "num": 35, "q": "植物萌發種子的乙醛酸循環體（glyoxysome）缺少哪三個酵素，必須向粒線體「借用」這三步反 應？", "options": ["Succinate dehydrogenase、fumarase、malate dehydrogenase", "Citrate synthase、aconitase、isocitrate lyase", "Malate synthase、isocitrate lyase、citrate synthase", "Pyruvate dehydrogenase、pyruvate carboxylase、PEP carboxykinase"], "ans": "A", "expl": "乙醛酸循環體沒有 succinate dehydrogenase、fumarase、malate dehydrogenase，琥珀酸要 送到粒線體轉成草醯乙酸；草醯乙酸再轉胺成天冬胺酸送回（依簡報；G&G 圖 19.24）。"}, {"id": "ch6_etc_1", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 1, "q": "真核細胞的電子傳遞與氧化磷酸化在哪裡進行？", "options": ["細胞質", "粒線體外膜", "粒線體內膜", "粒線體基質中的游離酵素"], "ans": "C", "expl": "呼吸鏈的複合體與 ATP synthase 都在粒線體內膜上；基質是 TCA 循環進行的地方，外膜則 讓小分子自由通過。（依簡報；合記 p.81）"}, {"id": "ch6_etc_2", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 2, "q": "關於標準還原電位與自由能的關係 ΔG°′ ＝ −nℱΔℰ°′，下列敘述何者正確？", "options": ["Δℰ°′ 為正值時，ΔG°′ 為負值，反應是放能的", "電子由還原電位較正的一方流向較負的一方", "本身容易被還原的氧化劑，還原電位較小", "公式中的 n 代表反應移動的質子數"], "ans": "A", "expl": "Δℰ°′ 為正 → ΔG°′ 為負（放能）；電子由較負流向較正，容易被還原的氧化劑還原電位較 大，n 是傳遞的電子數。（依簡報；G&G）"}, {"id": "ch6_etc_3", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 3, "q": "NAD⁺/NADH 的 ℰ°′ 為 −0.32 V，½ O₂/H₂O 為 ＋0.816 V。NADH 把電子交給 O₂ 的 Δℰ°′ 是多少？", "options": ["0.496 V", "−1.136 V", "0.816 V", "1.136 V"], "ans": "D", "expl": "Δℰ°′ ＝ ℰ°′（acceptor）− ℰ°′（donor）＝ 0.816 −（−0.32）＝ 1.136 V；正值代表反應放能。 （依簡報；G&G）"}, {"id": "ch6_etc_4", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 4, "q": "H⁺：H₂ 這一對在 25 ° C 標準狀態的還原電位定為 0 V。若在 pH 7.0 量測，簡報中 Table 3.4 所列的 ℰ°′ 約為多少？", "options": ["0 V", "−0.421 V", "−0.320 V", "＋0.816 V"], "ans": "B", "expl": "0 V 是 1 M H⁺ 的標準狀態；在 pH 7.0 的氫半電池 ℰ°′ 為 −0.421 V。−0.320 V 是 NAD⁺/NADH，＋0.816 V 是 O₂/H₂O。（依簡報）"}, {"id": "ch6_etc_5", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 5, "q": "依還原電位由負到正，NADH 的電子在呼吸鏈中的傳遞順序為何？", "options": ["NADH → Cyt c → Q → Cyt b → Cyt c₁ → Cyt (a ＋ a₃) → O₂", "NADH → Q → Cyt c₁ → Cyt b → Cyt c → Cyt (a ＋ a₃) → O₂", "NADH → Q → Cyt b → Cyt c₁ → Cyt c → Cyt (a ＋ a₃) → O₂", "NADH → Cyt b → Q → Cyt c₁ → Cyt c → Cyt (a ＋ a₃) → O₂"], "ans": "C", "expl": "簡報依 Table 19-2 的還原電位排出 NADH → Q → Cyt b → Cyt c₁ → Cyt c → Cyt (a ＋ a₃) → O₂；FADH₂ 的電子從 Q 進入。（依簡報）"}, {"id": "ch6_etc_6", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 6, "q": "呼吸鏈的四個複合體中，哪一個不是質子幫浦，而是和檸檬酸循環相連的實體連結？", "options": ["Complex II", "Complex I", "Complex III", "Complex IV"], "ans": "A", "expl": "四個複合體是三個質子幫浦（I、III、IV）加上一個與檸檬酸循環的實體連結（Complex II， 即 succinate dehydrogenase）。（依簡報；G&G）"}, {"id": "ch6_etc_7", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 7, "q": "Complex I（NADH–coenzyme Q oxidoreductase）含有的輔基是？", "options": ["FAD、Fe-S、b 型 heme", "heme b_L、heme b_H、heme c₁", "heme a、heme a₃、Cu_A、Cu_B", "FMN、Fe-S"], "ans": "D", "expl": "Complex I 的輔基是 FMN 與 Fe-S；FAD 加 Fe-S 是 Complex II，b 型 heme 加 c₁ 是 Complex III，heme a、a₃ 與銅是 Complex IV。（依簡報 Table 20.1；G&G）"}, {"id": "ch6_etc_8", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 8, "q": "關於 Rieske 鐵硫蛋白（Rieske protein），下列敘述何者正確？", "options": ["含 4Fe-4S 簇，四個鐵全由 Cys 配位", "含 2Fe-2S 簇，其中一個 Fe 由兩個 His（而不是兩個 Cys）配位", "是 Complex IV 的銅中心", "是 heme c 的一種"], "ans": "B", "expl": "Rieske 蛋白含 2Fe-2S 簇，其中一個 Fe 由兩個 His 配位；它屬於 Complex III，不是 heme 也 不是銅中心。（依簡報；G&G）"}, {"id": "ch6_etc_9", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 9, "q": "下列關於輔酶 Q（ubiquinone）的敘述，何者錯誤？", "options": ["是水溶性蛋白質，在膜間腔把電子從 Complex III 送到 Complex IV", "帶有很長的異戊二烯側鏈，所以非常疏水", "可以接受 1 個或 2 個電子，中間經過半醌（semiquinone）", "能在內膜的疏水核心擴散，是可移動的電子攜帶者"], "ans": "A", "expl": "輔酶 Q 是脂溶性的苯醌，不是蛋白質；在膜間腔把電子從 Complex III 送到 IV 的是 cytochrome c。（依簡報；G&G；合記 p.82）"}, {"id": "ch6_etc_10", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 10, "q": "脂肪酸 β-氧化中，fatty acyl-CoA dehydrogenase 產生的電子經由哪一個黃素蛋白交給輔酶 Q？", "options": ["NADH dehydrogenase", "Succinate dehydrogenase", "sn-Glycerophosphate dehydrogenase", "Electron-transferring flavoprotein（ETF） 二、呼吸鏈各複合體與質子數（第 11–19 題）"], "ans": "D", "expl": "Fatty acyl-CoA → enoyl-CoA 的電子交給 FAD → ETF → ETF-QO → 輔酶 Q（flavoprotein 3）。 （依簡報；G&G）"}, {"id": "ch6_etc_11", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 11, "q": "Complex II 不能把質子打過內膜，主要原因是？", "options": ["它位在基質中，不接觸內膜", "它不含 Fe-S 中心", "琥珀酸 → UQ 的 Δℰ°′ 只有約 0.029 V，釋放的自由能不足以打質子", "它把電子直接交給 O₂"], "ans": "C", "expl": "Succinate ＋ UQ → fumarate ＋ UQH₂ 的 Δℰ°′ 只有 0.029 V，自由能太小，不足以把質子打過 膜。Complex II 嵌在內膜上，也含 Fe-S。（依簡報；G&G）"}, {"id": "ch6_etc_12", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 12, "q": "關於 succinate dehydrogenase，下列敘述何者正確？", "options": ["是 TCA 循環中唯一位在基質的可溶性酵素", "是 TCA 循環中唯一和膜結合的酵素，含共價結合的 FAD", "以 FMN 為輔基", "把電子直接交給 cytochrome c"], "ans": "B", "expl": "Succinate dehydrogenase 是 TCA 循環唯一的膜結合酵素，也就是 Complex II，輔基是共價結 合的 FAD、Fe-S 與 b 型 heme，電子交給 UQ。（依簡報；G&G）"}, {"id": "ch6_etc_13", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 13, "q": "Complex III（cytochrome bc₁ complex）含有的輔基組合是？", "options": ["兩個 b 型 heme、Rieske Fe-S center、c 型 heme（cyt c₁）", "FMN、Fe-S", "heme a、heme a₃、Cu_A、Cu_B", "共價結合的 FAD、Fe-S、b₅₆₀"], "ans": "A", "expl": "Complex III 含 2 個 b 型 heme（b_L、b_H）、Rieske Fe-S 與 cyt c₁ 的 heme c。（依簡報； G&G）"}, {"id": "ch6_etc_14", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 14, "q": "依 Q 循環，每 2 個電子從 ubiquinol（QH₂）傳到 cytochrome c，會有幾個質子被送到膜間腔側？", "options": ["1 個", "2 個", "6 個", "4 個"], "ans": "D", "expl": "Q 循環的淨反應是 QH₂ ＋ 2 cyt c₁(ox) ＋ 2 H⁺(N) → Q ＋ 2 cyt c₁(red) ＋ 4 H⁺(P)：從基質取 2 個、在膜間腔側放出 4 個。（依簡報；G&G）"}, {"id": "ch6_etc_15", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 15, "q": "關於 Complex III 中的 heme b_L，下列敘述何者正確？", "options": ["即 b₅₆₂，ℰ°′ 為 ＋0.050 V", "位在 Complex IV", "即 b₅₆₆，ℰ°′ 約為 −0.100 V", "是 Q 循環中最後把電子交給 cyt c₁ 的成分"], "ans": "C", "expl": "b_L（低電位）＝ b₅₆₆，−0.100 V；b_H（高電位）＝ b₅₆₂，＋0.050 V。把電子交給 cyt c₁ 的 是 Rieske Fe-S，b_L 的電子是經 b_H 交回 Q。（依簡報；G&G）"}, {"id": "ch6_etc_16", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 16, "q": "關於 cytochrome c，下列敘述何者正確？", "options": ["嵌在內膜的疏水核心，是 Complex III 的次單元", "是膜間腔的水溶性蛋白，在 Complex III 與 Complex IV 之間移動傳遞電子", "含 heme a，可以直接和 O₂ 反應", "一次攜帶兩個電子"], "ans": "B", "expl": "Cyt c 是膜間腔的水溶性可移動攜帶者，含 heme c，從 cyt c₁ 接電子交給 Complex IV；細胞 色素是一電子傳遞者。（依簡報；G&G）"}, {"id": "ch6_etc_17", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 17, "q": "Heme a 和其他 heme 相比，結構上的特徵是？", "options": ["帶有一條長的異戊二烯側鏈，並有一個甲醯基（–CHO）", "經兩個 Cys 的硫原子與蛋白質共價相連", "和肌紅素、血紅素用的 heme 完全相同", "不含鐵"], "ans": "A", "expl": "Heme a 多了長的異戊二烯側鏈與甲醯基；經 Cys 共價相連的是 heme c；肌紅素、血紅素 用的是 iron protoporphyrin IX（heme b）。（依簡報；G&G）"}, {"id": "ch6_etc_18", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 18, "q": "Complex IV（cytochrome c oxidase）內電子傳遞的路徑為何？", "options": ["Cyt c → heme a₃ → Cu_A → heme a → O₂", "Cyt c → Cu_B → heme a → Cu_A → O₂", "Cyt c → heme a → heme a₃ → Cu_A → O₂", "Cyt c → Cu_A → heme a → Cu_B/heme a₃ → O₂"], "ans": "D", "expl": "電子由 cyt c 先交給 Cu_A，再到 heme a，最後在 heme a₃–Cu_B 中心交給 O₂。（依簡報； G&G；合記 p.83）"}, {"id": "ch6_etc_19", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 19, "q": "依本課程的數字，一對電子分別從 NADH 與從琥珀酸傳到 O₂，打到膜間腔的質子數各是多少？", "options": ["8 與 4", "12 與 8", "10 與 6", "6 與 4 三、化學滲透、ATP synthase 與 P/O 比（第 20–27 題）"], "ans": "C", "expl": "NADH 經 I、III、IV：4 ＋ 4 ＋ 2 ＝ 10 H⁺；琥珀酸經 II、III、IV：0 ＋ 4 ＋ 2 ＝ 6 H⁺。（依簡 報；G&G）"}, {"id": "ch6_etc_20", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 20, "q": "關於 Mitchell 的化學滲透偶合模型與質子動力，下列敘述何者正確？", "options": ["質子由膜間腔主動送進基質而形成梯度", "質子動力由 ΔpH 與 Δψ 組成，基質側較鹼且帶負電", "質子經 Complex II 流回基質，驅動 ATP 合成", "這個模型是 1961 年由 Boyer 提出"], "ans": "B", "expl": "電子傳遞把質子從基質送到膜間腔，形成 ΔpH（基質較鹼）與 Δψ（基質帶負電）；質子 經 ATP synthase 的 F₀ 回流驅動 ATP 合成。模型由 Mitchell 於 1961 年提出。（依簡報； G&G）"}, {"id": "ch6_etc_21", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 21, "q": "ATP synthase 的 F₀ 部分原本寫成「Fo」，這個「o」的由來是？", "options": ["它會被 oligomycin 抑制", "它是 F₁ 的第零號次單元", "它不含蛋白質", "它只在缺氧時作用"], "ans": "A", "expl": "F₀ 原本命名為「Fo」，因為它會被 oligomycin 抑制。（依簡報；G&G；合記 p.86）"}, {"id": "ch6_etc_22", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 22, "q": "F₁F₀-ATP synthase 中，下列哪一個屬於旋轉子（rotor）？", "options": ["α₃β₃ 六聚體", "a 次單元", "b 次單元", "c 次單元組成的 c 環"], "ans": "D", "expl": "a、b 次單元與 α、β 屬於固定子（stator）；c 環（以及 γ、δ、ε）屬於旋轉子。（依簡報 Table 20.2；G&G）"}, {"id": "ch6_etc_23", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 23, "q": "依 Boyer 的結合改變機制（binding change mechanism），ATP 在哪一種構形合成、從哪一種構形 釋放？", "options": ["在 O 合成、從 L 釋放", "在 L 合成、從 T 釋放", "在 T 合成、從 O 釋放", "在 O 合成、從 T 釋放"], "ans": "C", "expl": "ADP ＋ Pi 先結合在 L，構形改變使 L → T、T → O、O → L；ATP 在 T 合成，從 O 釋放。（依 簡報；G&G）"}, {"id": "ch6_etc_24", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 24, "q": "脊椎動物 ATP synthase 的 c 環有 8 個 c 次單元，c 環轉一圈產生 3 個 ATP。只算 ATP synthase 本身， 每合成 1 個 ATP 約需幾個質子？", "options": ["3.7", "2.7", "4", "1.6"], "ans": "B", "expl": "每個 c 次單元搬 1 個質子，轉一圈 8 個質子做 3 個 ATP，8/3 ≈ 2.7 H⁺/ATP；再加上運輸用 的 1 個質子才是 3.7。（依簡報；G&G）"}, {"id": "ch6_etc_25", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 25, "q": "本課程用 3.7 H⁺/ATP 計算 P/O 比，比 2.7 多出的那 1 個質子主要花在哪裡？", "options": ["把 Pi 運進基質、把 ATP 運出基質的運輸", "讓 Complex II 打質子", "推動 cytochrome c 在膜間腔移動", "在基質中合成 NADH"], "ans": "A", "expl": "ATP 合成用 2.7 H⁺，ATP 運出、ADP 與 Pi 運入（phosphate translocase 帶 1 個 H⁺ 進基質） 再花 1 H⁺，合計 3.7 H⁺/ATP。（依簡報；G&G）"}, {"id": "ch6_etc_26", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 26, "q": "以 NADH → O₂ 打出 10 個 H⁺、每個 ATP 需要 3.7 個 H⁺ 計算，NADH 的 P/O 比約為？", "options": ["3.7", "1.6", "2.7", "2.5"], "ans": "C", "expl": "P/O ＝ 10/3.7 ≈ 2.7；3.7 是每個 ATP 需要的 H⁺ 數，不是 P/O 比；1.6 是 FADH₂ 的值。（依 簡報；G&G）"}, {"id": "ch6_etc_27", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 27, "q": "關於 P/O 比，下列敘述何者正確？", "options": ["是每消耗一分子 ATP 所需要的氧分子數", "一定是整數", "琥珀酸的 P/O 比和 NADH 相同", "琥珀酸（FADH₂）的電子只打出 6 個質子，P/O 比約為 1.6 四、抑制劑、去耦劑與粒線體運輸（第 28–35 題）"], "ans": "D", "expl": "P/O 比是每一對電子流過某段電子傳遞鏈時產生的 ATP 數；琥珀酸 6/3.7 ≈ 1.6，NADH 10/3.7 ≈ 2.7，化學滲透偶合下不必是整數。（依簡報；G&G）"}, {"id": "ch6_etc_28", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 28, "q": "魚藤酮（rotenone）是常見的殺蟲劑，也曾被用來捕魚。它主要抑制呼吸鏈的哪一個部位？", "options": ["Complex IV 的 heme a₃", "Complex I，阻斷 NADH 到 Q 的電子傳遞", "ATP synthase 的 F₀", "Complex III 的 cytochrome b 到 cytochrome c₁"], "ans": "B", "expl": "Rotenone、amytal、demerol 抑制 Complex I，阻斷 NADH → Q。（依簡報；G&G）"}, {"id": "ch6_etc_29", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 29, "q": "關於氰化物與一氧化碳對 Complex IV 的作用，下列敘述何者正確？", "options": ["氰化物緊密結合 heme a₃ 的 Fe³⁺（ferric）型，CO 只結合 Fe²⁺（ferrous）型", "兩者都結合 Cu_A", "氰化物抑制 Complex I，CO 抑制 Complex IV", "兩者都是去耦劑"], "ans": "A", "expl": "氰化物與疊氮化物緊密結合 a₃ 的三價鐵型，CO 只結合二價鐵型；兩者都作用在 Complex IV，不是去耦劑。（依簡報；G&G）"}, {"id": "ch6_etc_30", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 30, "q": "Antimycin A 阻斷的是哪一段電子傳遞？", "options": ["NADH → FMN", "琥珀酸 → FAD", "Cyt c → Cu_A", "Cytochrome b → cytochrome c₁"], "ans": "D", "expl": "依簡報 Table 19-4，antimycin A 阻斷 cytochrome b 到 cytochrome c₁ 的電子傳遞（Complex III）。（依簡報）"}, {"id": "ch6_etc_31", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 31, "q": "在正在呼吸的粒線體中加入氰化物，阻斷 Complex IV 後，cytochrome c 與輔酶 Q 最可能呈現什麼 狀態？", "options": ["兩者都呈氧化態", "Cyt c 呈氧化態、Q 呈還原態", "兩者都呈還原態", "Cyt c 呈還原態、Q 呈氧化態"], "ans": "C", "expl": "抑制劑卡住某一站後，阻斷點之前的電子攜帶者都呈還原態、之後的呈氧化態；cyt c 與 Q 都在 Complex IV 之前。（合記 p.83）"}, {"id": "ch6_etc_32", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 32, "q": "Oligomycin 加入正在呼吸的粒線體後，下列敘述何者正確？", "options": ["它結合 Complex IV，直接阻斷 O₂ 的還原", "它阻斷質子通過 F₀，ATP 合成停止，電子傳遞也隨之停下來", "它把質子帶回基質，使耗氧量增加", "它只抑制 ATP–ADP 交換，不影響 ATP synthase"], "ans": "B", "expl": "Oligomycin 結合在 a 次單元與 c 環之間，阻斷質子通過 F₀；質子回不去，電子傳遞也停止 （呼吸控制）。把質子帶回基質的是去耦劑，抑制 ATP–ADP 交換的是 atractyloside。（依 簡報；G&G；合記 p.86）"}, {"id": "ch6_etc_33", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 33, "q": "某人服用過量 2,4-二硝基酚（DNP）後體溫升高，最合理的解釋是？", "options": ["DNP 抑制 Complex I，電子無法進入呼吸鏈", "DNP 抑制 ATP synthase 的 F₁，使 ATP 堆積", "DNP 結合 cytochrome a₃，使耗氧停止", "DNP 是疏水性的質子攜帶者，消散質子梯度，電子傳遞照常進行但能量以熱散失"], "ans": "D", "expl": "去耦劑是帶可解離質子的疏水分子，把質子帶回基質，電子傳遞照走、ATP 做不出來，能 量以熱散失。（依簡報；G&G；合記 p.87）"}, {"id": "ch6_etc_34", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 34, "q": "新生兒的棕色脂肪組織能產熱，主要靠哪一種蛋白質？", "options": ["Thermogenin（UCP1），讓質子不經 F₀F₁ 就回到基質", "ATP–ADP translocase", "Cytochrome c oxidase", "Phosphate translocase"], "ans": "A", "expl": "棕色脂肪的 thermogenin（UCP1）提供質子不經 F₀F₁ 回到基質的路徑，能量以熱釋放；人 類新生兒也有棕色脂肪。（依簡報；G&G）"}, {"id": "ch6_etc_35", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 35, "q": "Atractyloside 的作用對象是哪一個蛋白質？", "options": ["ATP synthase 的 F₀", "Phosphate translocase", "Adenine nucleotide translocase（ATP–ADP translocase）", "Thermogenin 五、穿梭系統、葡萄糖 ATP 產量與活性氧（第 36–40 題）"], "ans": "C", "expl": "依簡報 Table 19-4，atractyloside 抑制 adenine nucleotide translocase，使 ATP 出、ADP 進的 交換受阻；抑制 F₀ 的是 oligomycin、DCCD。（依簡報）"}, {"id": "ch6_etc_36", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 36, "q": "關於甘油磷酸穿梭（glycerophosphate shuttle），下列敘述何者正確？", "options": ["主要在肝臟、腎臟、心臟運作，而且可逆", "經 FAD 把電子交給 ubiquinone，跳過 Complex I，每個細胞質 NADH 約產生 1.6 ATP", "把 NADH 分子本身直接送進基質", "電子進入 Complex I，每個細胞質 NADH 約產生 2.7 ATP"], "ans": "B", "expl": "甘油磷酸穿梭在骨骼肌與腦運作、不可逆，電子經 FAD 交給 ubiquinone 進 Complex III、不 經 Complex I，約 1.6 ATP；NADH 本身不能通過內膜。A、D 是蘋果酸–天門冬胺酸穿梭的特 徵。（依簡報；G&G）"}, {"id": "ch6_etc_37", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 37, "q": "蘋果酸–天門冬胺酸穿梭中，基質的草醯乙酸（OAA）要回到細胞質，需要先怎麼處理？", "options": ["經 aspartate aminotransferase 轉胺成天門冬胺酸，再經 aspartate–glutamate carrier 運出", "直接經 α-ketoglutarate–malate carrier 運出", "被 malate dehydrogenase 氧化成 CO₂", "轉成甘油-3-磷酸後運出"], "ans": "A", "expl": "OAA 不能穿過內膜，要先轉胺成天門冬胺酸，經 aspartate–glutamate carrier 回到細胞質再 轉回 OAA；α-ketoglutarate–malate carrier 是把蘋果酸運進基質用的。（依簡報；G&G）"}, {"id": "ch6_etc_38", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 38, "q": "腦細胞以甘油磷酸穿梭處理糖解產生的細胞質 NADH。依本課程數字（NADH 2.7、FADH₂ 1.6）， 一個葡萄糖完全氧化約可產生多少 ATP？", "options": ["38", "36", "34.2", "32"], "ans": "D", "expl": "2 × 1.6（糖解 NADH 經甘油磷酸穿梭）＋ 8 × 2.7 ＋ 2 × 1.6 ＋ 4 ＝ 32；走蘋果酸–天門冬胺 酸穿梭則是 10 × 2.7 ＋ 2 × 1.6 ＋ 4 ＝ 34.2。（依簡報；G&G）"}, {"id": "ch6_etc_39", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 39, "q": "依簡報的圖，電子傳遞過程中哪一個中間物把電子交給 O₂，而產生超氧陰離子（O₂·⁻）？", "options": ["Cytochrome a₃", "NAD⁺", "輔酶 Q 的半醌自由基（UQH·）", "ATP synthase 的 c 環"], "ans": "C", "expl": "簡報圖示 UQH· ＋ O₂ → O₂·⁻；呼吸鏈電子「滲漏」給 O₂ 就會產生 ROS，O₂·⁻ 可再變成 H₂O₂ 與羥自由基。（依簡報；合記 p.84）"}, {"id": "ch6_etc_40", "cat": "電子傳遞與氧化磷酸化", "source": "ch6_etc", "num": 40, "q": "一位 G6PD 缺乏的病人服用磺胺類藥物後發生溶血，最主要的原因是？", "options": ["紅血球無法進行糖解作用產生 ATP", "NADPH 不足，glutathione reductase 無法維持還原態穀胱甘肽，H₂O₂ 清除不了", "呼吸鏈的 Complex IV 被藥物抑制", "紅血球的粒線體產生過多 ATP"], "ans": "B", "expl": "G6PD 產生的 NADPH 供 glutathione reductase 把 GSSG 還原成 GSH，GSH 再由 glutathione peroxidase 清除 H₂O₂；G6PD 缺乏時在氧化性藥物等壓力下紅血球會溶血。（依簡報；課 本延伸：合記 p.167–168）"}, {"id": "ch7_glycogen_ppp_1", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 1, "q": "依簡報，關於肝醣的儲存，下列何者正確？", "options": ["肌肉肝醣約 100 g，主要用來維持血糖", "肝臟肝醣約 100 g，最多約占飽食成人肝臟重量的 10%", "葡萄糖可以大量直接存在細胞內，不會影響滲透壓", "除了肝臟和肌肉，其他細胞完全不含肝醣"], "ans": "B", "expl": "肝臟約 100 g，用來維持血糖。肌肉約 400 g（休息肌肉重量的 1–2%），是肌肉自己用的 燃料庫。高濃度葡萄糖會破壞滲透壓平衡，所以要存成肝醣；其他細胞也存少量自己用 （依簡報；合記 p.137）。"}, {"id": "ch7_glycogen_ppp_2", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 2, "q": "運動員的肌肉存了大量肝醣，卻不能直接把它變成血糖送給大腦。主要原因是肌肉缺少哪一個酵 素？", "options": ["Glycogen phosphorylase", "Phosphoglucomutase", "Glucose 6-phosphatase", "UDP-glucose pyrophosphorylase"], "ans": "C", "expl": "肝臟有 glucose 6-phosphatase，可以把 G6P 水解成游離葡萄糖送進血液；肌肉沒有這個酵 素，G6P 只能進糖解給自己用（依簡報；合記 p.142）。肌肉有 phosphorylase 和 phosphoglucomutase，所以能分解肝醣。"}, {"id": "ch7_glycogen_ppp_3", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 3, "q": "關於 α-amylase，下列何者正確？", "options": ["屬於 endoglycosidase，靠近分支點時活性下降，因此會留下極限糊精", "屬於 exoglycosidase，只從非還原端一個一個切", "能直接水解 α(1→6) 分支點，產物只有葡萄糖", "在胃的低 pH 環境中活性最高"], "ans": "A", "expl": "α-Amylase 從分子內部切（endoglycosidase），分支點兩側都能切，但越靠近分支點活性 越低，所以留下帶 α(1→6) 分支的極限糊精（G&G）。依簡報圖，胃的低 pH 反而讓唾液 α-amylase 停止作用。"}, {"id": "ch7_glycogen_ppp_4", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 4, "q": "關於 glycogen phosphorylase，下列何者錯誤？", "options": ["從肝醣的非還原端切斷 α(1→4) 醣苷鍵", "以無機磷酸為攻擊的親核基，屬於磷酸解", "直接產物是 glucose 6-phosphate", "需要 pyridoxal phosphate（PLP）當輔酶"], "ans": "C", "expl": "Phosphorylase 的直接產物是 glucose 1-phosphate，要再經 phosphoglucomutase 才變成 G6P （依簡報；合記 p.140、p.142）。磷酸解的好處是產物直接是糖磷酸，可直接進糖解 （G&G）。"}, {"id": "ch7_glycogen_ppp_5", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 5, "q": "Glycogen phosphorylase 所需的輔酶 PLP（pyridoxal phosphate）是哪一種維生素的衍生物？", "options": ["維生素 B1", "維生素 B2", "維生素 B12", "維生素 B6"], "ans": "D", "expl": "PLP 是維生素 B6 衍生物，是 phosphorylase 所需的輔酶（合記 p.140）。維生素 B1 的衍生 物 TPP 是 transketolase 的輔因子，兩者別搞混。"}, {"id": "ch7_glycogen_ppp_6", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 6, "q": "依簡報圖，肝臟把 G6P 變成血糖的過程，下列何者正確？", "options": ["Glucose 6-phosphatase 位在粒線體基質", "G6P 經轉運蛋白 T1 進入內質網腔，再被 glucose 6-phosphatase 水解", "水解產生的 Pi 經 GLUT2 離開肝細胞", "Glucose 6-phosphatase 是激酶，反應要消耗 ATP"], "ans": "B", "expl": "G6P 經 T1 進入內質網腔，被 glucose 6-phosphatase（水解酶）水解；葡萄糖經 T2、Pi 經 T3 回到細胞質，葡萄糖再經 GLUT2 出肝細胞，使血糖上升（依簡報；合記 p.142）。"}, {"id": "ch7_glycogen_ppp_7", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 7, "q": "關於去分支酶（debranching enzyme），下列何者正確？", "options": ["有兩種活性：先轉移三個葡萄糖殘基，再水解分支點上剩下的一個葡萄糖", "只有一種活性，把 6–7 個殘基的片段接到 C-6 OH 上", "切下分支點那個葡萄糖時，產物是 glucose 1-phosphate", "作用是形成新的 α(1→6) 分支 二、肝醣合成（第 8–12 題）"], "ans": "A", "expl": "去分支酶先把極限分支上的三個葡萄糖轉移到另一條鏈，再水解留在分支點上的那一個， 放出游離葡萄糖（G&G 圖 22.12；合記 p.142）。B 和 D 講的是分支酶。"}, {"id": "ch7_glycogen_ppp_8", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 8, "q": "UDP-glucose pyrophosphorylase 催化 G1P ＋ UTP → UDP-glucose ＋ PPi。讓這個反應能持續往合成 方向進行的主要原因是？", "options": ["UDP-glucose 立刻被運出細胞", "這個反應直接消耗 2 個 ATP", "Glycogen synthase 會把 PPi 接到肝醣上", "PPi 被 pyrophosphatase 水解成 2 Pi，這個水解反應放能"], "ans": "D", "expl": "產物 PPi 被 inorganic pyrophosphatase 水解成兩個 Pi，放能反應把整個反應往製造 UDP- glucose 的方向推（G&G；合記 p.138）。"}, {"id": "ch7_glycogen_ppp_9", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 9, "q": "動物合成肝醣、植物合成澱粉時，提供葡萄糖的活化形式分別是什麼？", "options": ["ADP-glucose；UDP-glucose", "UDP-glucose；ADP-glucose", "CDP-glucose；UDP-glucose", "Glucose 6-phosphate；glucose 1-phosphate"], "ans": "B", "expl": "動物用 UDP-glucose 當肝醣合成的葡萄糖供體，植物合成澱粉用 ADP-glucose（依簡報）。"}, {"id": "ch7_glycogen_ppp_10", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 10, "q": "關於 glycogen synthase 催化的反應，下列何者正確？", "options": ["把葡萄糖接到肝醣的還原端，形成 α(1→6) 鍵", "可以直接以游離葡萄糖為受體，從零開始合成肝醣", "把 UDP-glucose 上的葡萄糖接到非還原端的 C-4 OH，形成 α(1→4) 鍵並放出 UDP", "反應經過碳陰離子中間物，並需要 PLP 當輔酶"], "ans": "C", "expl": "Glycogen synthase 把葡萄糖接到非還原端的 C-4 OH，形成 α(1→4) 鍵，反應經過 oxonium ion 中間物（G&G 圖 22.15）。它不能從零開始，需要引子（合記 p.138–139）；PLP 是 phosphorylase 的輔酶。"}, {"id": "ch7_glycogen_ppp_11", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 11, "q": "關於 glycogenin（糖原蛋白），下列何者正確？", "options": ["第一個葡萄糖接在它的 tyrosine 側鏈 –OH 上，而且它能催化自己醣化", "它是分支酶的另一個名稱", "第一個葡萄糖接在它的 serine 上，由 PKA 催化", "它負責把肝醣切成 glucose 1-phosphate"], "ans": "A", "expl": "肝醣顆粒以 glycogenin 為核心，第一個葡萄糖接在 tyrosine 的 –OH 上（G&G）；依簡報是 Tyr194，glycogenin 用 UDP-glucose 自我醣化（autoglycosylation）做出引子，再交給 glycogen synthase 和分支酶（依簡報；合記 p.139）。"}, {"id": "ch7_glycogen_ppp_12", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 12, "q": "關於分支酶（branching enzyme），下列何者錯誤？", "options": ["形成 α(1→6) 分支", "把 6–7 個殘基的片段轉移到同一條或鄰近鏈的 C-6 OH 上", "分支可以增加肝醣的溶解度與非還原端數目", "同時具有 transferase 與 α(1→6) glucosidase 兩種活性 三、肝醣代謝的調控（第 13–23 題）"], "ans": "D", "expl": "有兩種活性的是去分支酶；分支酶只需要一種活性（transferase）（依簡報）。分支酶搬 6–7 個殘基（G&G 圖 22.16；合記 p.140 寫 6–8 個），分支增加溶解度與非還原端（依簡 報；合記 p.140）。"}, {"id": "ch7_glycogen_ppp_13", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 13, "q": "Glycogen phosphorylase 與 glycogen synthase 被磷酸化之後，活性狀態分別是？", "options": ["兩者都活化", "Phosphorylase 活化；synthase 不活化", "Phosphorylase 不活化；synthase 活化", "兩者都不活化"], "ans": "B", "expl": "Phosphorylase 磷酸化為活化狀態（a 型），glycogen synthase 磷酸化為不活化狀態（b 型）（依簡報；合記 p.144–145）。所以同一個激素訊號能同時「開分解、關合成」。"}, {"id": "ch7_glycogen_ppp_14", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 14, "q": "下列何者不是 glycogen phosphorylase 的異位抑制劑？", "options": ["ATP", "Glucose 6-phosphate", "AMP", "Caffeine"], "ans": "C", "expl": "Phosphorylase 被 AMP 異位活化，被 ATP、glucose 6-P 和 caffeine 抑制（G&G）。AMP 代表 能量不足，所以是活化劑。"}, {"id": "ch7_glycogen_ppp_15", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 15, "q": "在肝臟會異位抑制 glycogen phosphorylase a，但在肌肉沒有這個作用的分子是？", "options": ["游離 glucose", "ATP", "Glucose 6-phosphate", "AMP"], "ans": "A", "expl": "在肝臟（而非肌肉），游離葡萄糖也是 phosphorylase a 的異位抑制劑；ATP 和 G6P 在肝 臟、肌肉都抑制（合記 p.145；依簡報）。AMP 是肌肉 phosphorylase 的活化劑。"}, {"id": "ch7_glycogen_ppp_16", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 16, "q": "空腹時升糖素促進肝臟肝醣分解，訊息傳遞的順序何者正確？", "options": ["升糖素 → PKA → adenylate cyclase → cAMP → glycogen phosphorylase", "升糖素 → phosphorylase kinase → cAMP → PKA → glycogen phosphorylase", "升糖素 → cAMP → GSK3 → glycogen synthase → glycogen phosphorylase", "升糖素 → G 蛋白／adenylate cyclase → cAMP → PKA → phosphorylase kinase → glycogen phosphorylase"], "ans": "D", "expl": "激素經 G 蛋白活化 adenylate cyclase 產生 cAMP；cAMP 結合 PKA 的調節次單元放出催化次 單元；PKA 活化 phosphorylase kinase，再把 phosphorylase b 磷酸化成 a（依簡報；合記 p.144）。"}, {"id": "ch7_glycogen_ppp_17", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 17, "q": "關於升糖素與腎上腺素對肝醣代謝的作用，下列何者正確？", "options": ["升糖素主要作用在骨骼肌", "兩者都促進肝醣分解、抑制肝醣合成", "在肝臟，這兩個激素會促進糖解、抑制糖質新生", "升糖素使肝臟的 fructose 2,6-bisphosphate 上升"], "ans": "B", "expl": "升糖素作用在肝臟，腎上腺素作用在肝臟與肌肉，兩者都促進肝醣分解、抑制合成（依簡 報；G&G）。在肝臟是糖解 ↓、糖質新生 ↑，F-2,6-BP 下降（依簡報 G&G 圖 22.20）。"}, {"id": "ch7_glycogen_ppp_18", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 18, "q": "PP1（protein phosphatase 1）把肝醣代謝的酵素去磷酸化之後，結果是？", "options": ["Glycogen phosphorylase 不活化、glycogen synthase 活化", "兩者都活化", "Glycogen phosphorylase 活化、glycogen synthase 不活化", "兩者都不活化"], "ans": "A", "expl": "PP1 使 glycogen phosphorylase 不活化、使 glycogen synthase 活化（G&G）。依簡報，PP1 被胰島素、G6P、glucose 活化，被升糖素、腎上腺素抑制。"}, {"id": "ch7_glycogen_ppp_19", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 19, "q": "胰島素促進肝醣合成的機制，下列何者不正確？", "options": ["使 GSK3 被磷酸化而不活化", "活化 PP1，使 GS-D 轉成 GS-I", "促使 GLUT4 移到細胞膜，增加葡萄糖進入", "增加 cAMP，活化 PKA"], "ans": "D", "expl": "胰島素抑制 GSK3、活化 PP1、讓 GLUT4 上膜增加葡萄糖進入，G6P 再異位活化 GS（依簡 報）。增加 cAMP、活化 PKA 是升糖素和腎上腺素的路；合記也提到胰島素會活化分解 cAMP 的 phosphodiesterase（合記 p.145）。"}, {"id": "ch7_glycogen_ppp_20", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 20, "q": "已被磷酸化、活性較低的 glycogen synthase（GS-D，或稱 GS b），可以被哪一個分子異位活化？", "options": ["AMP", "cAMP", "Glucose 6-phosphate", "Caffeine"], "ans": "C", "expl": "磷酸化的 GS 可被 glucose 6-P 異位活化（G&G）；飽食時高濃度 G6P 活化 GS b（合記 p.145）。這也是胰島素增加葡萄糖進入後能促進肝醣合成的原因之一（依簡報）。"}, {"id": "ch7_glycogen_ppp_21", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 21, "q": "升糖素作用在肝細胞後，下列哪一項會下降？", "options": ["cAMP 濃度", "Fructose 2,6-bisphosphate 濃度", "Phosphorylase a 的量", "糖質新生速率"], "ans": "B", "expl": "在肝臟，PKA 磷酸化雙功能酵素，抑制 PFK-2、活化 F-2,6-BPase，F-2,6-BP 下降 → PFK-1 被 抑制 → 糖解 ↓、糖質新生 ↑（依簡報 G&G 圖 22.20）。cAMP 和 phosphorylase a 都上 升。"}, {"id": "ch7_glycogen_ppp_22", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 22, "q": "依簡報，cortisol（糖皮質素）對肝臟的作用何者正確？", "options": ["促進糖質新生，並增加肝醣合成", "促進肝醣分解，抑制糖質新生", "抑制糖質新生酵素的基因表現", "只作用在骨骼肌，不作用在肝臟"], "ans": "A", "expl": "Cortisol 在骨骼肌主要是分解作用；在肝臟則促進糖質新生、增加肝醣合成，做法是促進 糖質新生酵素的基因表現、活化胺基酸代謝酵素（依簡報；G&G 圖 22.21）。"}, {"id": "ch7_glycogen_ppp_23", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 23, "q": "剛吃完一餐高醣食物後，依簡報總整理，下列哪一組變化正確？", "options": ["cAMP ↑、PKA ↑、phosphorylase ↑", "PP1 ↓、GSK-3 ↑、glycogen synthase ↓", "升糖素 ↑、肝醣分解 ↑", "胰島素 ↑、PP1 ↑、GSK-3 ↓、glycogen synthase ↑ 四、肝醣儲積症（第 24–27 題）"], "ans": "D", "expl": "飯後血糖高 → 胰島素 ↑ → 胰島素敏感蛋白激酶 ↑ → PP1 ↑（phosphorylase ↓、GS ↑）；PKB ↑ → GSK-3 ↓ → GS ↑（依簡報）。A、C 是空腹時的變化。"}, {"id": "ch7_glycogen_ppp_24", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 24, "q": "一名幼兒肝臟大量腫大、生長遲緩，空腹時嚴重低血糖，並有酮症、高尿酸血症、高脂血症；肝 醣量增加但結構正常。最可能缺乏哪一個酵素？", "options": ["肌肉 phosphorylase", "分支酶", "Glucose 6-phosphatase", "溶酶體 α-1,4-glucosidase"], "ans": "C", "expl": "這是第 I 型 Von Gierke 病，缺 glucose 6-phosphatase（或其運送系統），影響肝與腎（依 簡報）。肝臟無法放出游離葡萄糖，同時影響肝醣分解與糖質新生，所以空腹低血糖很嚴 重（合記 p.147）。"}, {"id": "ch7_glycogen_ppp_25", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 25, "q": "關於 Pompe 病（第 II 型肝醣儲積症），下列何者正確？", "options": ["缺乏溶酶體的 α-1,4-glucosidase，是肝醣儲積症中唯一的溶酶體貯積症", "缺乏分支酶，肝醣外側分支非常長", "只影響肝臟，主要症狀是嚴重低血糖", "缺乏 phosphorylase kinase，屬於性聯遺傳"], "ans": "A", "expl": "Pompe 病缺溶酶體 α-1,4-glucosidase（酸性麥芽糖酶），影響所有器官，肝醣大量增加、 結構正常，通常 2 歲前因心肺衰竭死亡（依簡報）；它是唯一的溶酶體貯積症，血糖正常 （合記 p.141、p.143）。"}, {"id": "ch7_glycogen_ppp_26", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 26, "q": "一名年輕人平時發育正常，但劇烈運動時肌肉疼痛痙攣、無法持續；運動後血中乳酸沒有如預期 上升。最可能是哪一型肝醣儲積症？", "options": ["第 I 型 Von Gierke", "第 V 型 McArdle", "第 IV 型 Andersen", "第 III 型 Cori"], "ans": "B", "expl": "McArdle 病缺肌肉 phosphorylase，劇烈運動時肌肉疼痛痙攣，其他方面正常（依簡報）； 肌肉拿不到肝醣來的葡萄糖，糖解減少，乳酸不會上升（合記 p.141、p.149）。"}, {"id": "ch7_glycogen_ppp_27", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 27, "q": "哪一型肝醣儲積症的肝醣「量正常，但外側分支非常長」，並造成進行性肝硬化？", "options": ["第 III 型 Cori（去分支酶）", "第 VI 型 Hers（肝臟 phosphorylase）", "第 VIII 型（phosphorylase kinase）", "第 IV 型 Andersen（分支酶） 五、戊糖磷酸途徑（第 28–35 題）"], "ans": "D", "expl": "Andersen 病缺分支酶，肝醣量正常、外側分支非常長，進行性肝硬化、肝衰竭致死（依簡 報）。Cori 病則相反，是外側分支短（依簡報）。"}, {"id": "ch7_glycogen_ppp_28", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 28, "q": "關於戊糖磷酸途徑（PPP），下列何者錯誤？", "options": ["又稱 hexose monophosphate shunt", "主要產物是 NADPH 與 ribose 5-phosphate", "主要在粒線體基質進行，並產生大量 ATP", "肝臟與脂肪組織活性高，肌肉中這些酵素大多缺乏"], "ans": "C", "expl": "PPP 在細胞質進行（依簡報），而且不產生也不消耗 ATP（合記 p.160）。主要在肝臟和脂 肪組織，肌肉中這些酵素大多缺乏（依簡報）。"}, {"id": "ch7_glycogen_ppp_29", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 29, "q": "關於 G6PD（glucose 6-phosphate dehydrogenase），下列何者正確？", "options": ["催化 PPP 的第一步，是速率限制步驟，受 NADPH 抑制", "催化可逆反應，產物是 ribulose 5-phosphate", "被 NADP⁺ 強烈抑制，NADPH 上升時活性增加", "需要 TPP 當輔因子"], "ans": "A", "expl": "G6PD 催化不可逆的第一步，把 G6P 氧化成 6-phosphoglucono-δ-lactone 並產生 NADPH，是 速率限制步驟（依簡報；G&G）。NADPH 是它的競爭性抑制劑，NADPH 被用掉時活性才 上升（合記 p.161）。"}, {"id": "ch7_glycogen_ppp_30", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 30, "q": "戊糖磷酸途徑中，放出 CO₂ 的反應是由哪一個酵素催化？", "options": ["Glucose 6-phosphate dehydrogenase", "Lactonase", "Transketolase", "6-Phosphogluconate dehydrogenase"], "ans": "D", "expl": "6-Phosphogluconate dehydrogenase 進行氧化脫羧，產生 ribulose 5-P、CO₂ 和第 2 個 NADPH （依簡報；G&G 圖 22.25）；CO₂ 來自葡萄糖的 1 號碳（合記 p.162）。Lactonase 那一步 是水解，不產生 NADPH。"}, {"id": "ch7_glycogen_ppp_31", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 31, "q": "依簡報的總式，3 分子 G6P 完整經過戊糖磷酸途徑的氧化與非氧化階段，可得到下列哪一組？", "options": ["3 ribulose 5-P、3 NADPH、3 CO₂", "2 F6P ＋ 1 G3P、6 NADPH、3 CO₂", "3 ribose 5-P、6 NADH、3 CO₂", "2 F6P ＋ 1 G3P、3 NADPH、6 CO₂"], "ans": "B", "expl": "每個 G6P 經氧化階段得 1 Ru5P、1 CO₂、2 NADPH；3 個 Ru5P 再經非氧化階段變成 2 F6P ＋ 1 G3P。總式：3 G6P ＋ 6 NADP⁺ → 2 F6P ＋ 1 G3P ＋ 3 CO₂ ＋ 6 NADPH ＋ 6 H⁺（依簡報）。"}, {"id": "ch7_glycogen_ppp_32", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 32, "q": "維生素 B1（thiamine）缺乏時，戊糖磷酸途徑中哪一個酵素最直接受影響？", "options": ["Transaldolase", "Phosphopentose isomerase", "Transketolase", "6-Phosphogluconate dehydrogenase"], "ans": "C", "expl": "Transketolase 需要 TPP（thiamine pyrophosphate）當輔因子，以活化醛的形式搬 2 碳單位 （依簡報；合記 p.162）。Transaldolase 搬 3 碳，不需要 TPP（G&G）。"}, {"id": "ch7_glycogen_ppp_33", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 33, "q": "非氧化階段中，「C3 ＋ C7 ⇌ C6 ＋ C4」（G3P ＋ sedoheptulose 7-P ⇌ F6P ＋ erythrose 4-P）由哪 一個酵素催化？", "options": ["Transaldolase", "Transketolase", "Phosphopentose epimerase", "Aldolase"], "ans": "A", "expl": "Transaldolase 搬 3 碳（Δ3C），用活性位 lysine 形成 Schiff base（G&G 圖 22.31–22.32；搬 3 碳依簡報）。Transketolase 負責 C5 ＋ C5 ⇌ C3 ＋ C7 和 C4 ＋ C5 ⇌ C6 ＋ C3（依簡報）。"}, {"id": "ch7_glycogen_ppp_34", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 34, "q": "某細胞正在大量合成脂肪酸，需要很多 NADPH，但不太需要 ribose 5-phosphate。依簡報，PPP 會以哪一種方式運作？", "options": ["跳過氧化階段，只用非氧化階段製造 ribose 5-P", "只走氧化階段，把 ribulose 5-P 全部做成核苷酸", "停止 G6PD 活性，改由糖解產生 NADPH", "非氧化階段產生的果糖磷酸變回 G6P，再回到氧化階段反覆氧化"], "ans": "D", "expl": "主要需要還原力（NADPH）時，果糖磷酸被轉回 G6P，回到氧化階段再氧化（依簡報模式 b）。A 是「R5P 需求大於 NADPH」時的走法（G&G；合記 p.162）。"}, {"id": "ch7_glycogen_ppp_35", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 35, "q": "血糖上升時，肝臟 PPP 產生的 xylulose 5-phosphate 可當訊號分子。它的作用是？", "options": ["活化 PKA，使 ChREBP 磷酸化", "刺激 PP2A，使 PFK-2/F-2,6-BPase 與 ChREBP 去磷酸化，活化糖解與脂質生合成", "抑制 G6PD，減少 NADPH 生成", "活化 glycogen phosphorylase 六、NADPH、G6PD 與臨床（第 36–40 題）"], "ans": "B", "expl": "Xu5P 刺激 PP2A；PP2A 去磷酸化 PFK-2/F-2,6-BPase（F-2,6-BP 上升 → 糖解活化、糖質新生 抑制）以及 ChREBP（脂質生合成基因表現增加）（依簡報；G&G）。"}, {"id": "ch7_glycogen_ppp_36", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 36, "q": "關於 glutathione 與 NADPH 對抗 H₂O₂ 的機制，下列何者正確？", "options": ["Glutathione reductase 用 NADH 把 2 GSH 氧化成 GSSG", "還原態 glutathione 是 α-Glu–Cys–Gly，靠 glutamate 的 –SH 作用", "Glutathione peroxidase 用 GSH 把 H₂O₂ 還原成水，glutathione reductase 再用 NADPH 把 GSSG 還 原回 2 GSH", "NADPH 直接把 H₂O₂ 還原成水，不需要 glutathione"], "ans": "C", "expl": "Glutathione peroxidase：H₂O₂ → 2 H₂O（2 GSH → GSSG）；glutathione reductase：GSSG ＋ NADPH ＋ H⁺ → 2 GSH ＋ NADP⁺（依簡報）。GSH 是 γ-glutamylcysteinylglycine，–SH 來自 cysteine；NADPH 是間接提供電子（合記 p.163）。"}, {"id": "ch7_glycogen_ppp_37", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 37, "q": "G6PD 缺乏時，受影響最嚴重的是紅血球。主要原因是？", "options": ["紅血球只能靠戊糖磷酸途徑產生 NADPH，沒有 NADP⁺-dependent malate dehydrogenase 這條替 代路", "紅血球有大量粒線體，會產生很多 ROS", "紅血球不需要 glutathione", "紅血球的 G6PD 基因位在體染色體上"], "ans": "A", "expl": "依簡報總結圖，其他組織還有 NADP⁺-dependent malate dehydrogenase 能產生 NADPH，紅 血球除外；紅血球只能靠 PPP，又沒有細胞核和核糖體可以補充新酵素（合記 p.167）。 G6PD 基因在 X 染色體上。"}, {"id": "ch7_glycogen_ppp_38", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 38, "q": "一名男童吃了蠶豆後出現急性溶血。下列敘述何者正確？", "options": ["這是體染色體顯性遺傳疾病", "病因是 NADPH 太多，使 glutathione 過度還原", "只有吃蠶豆會誘發，藥物和感染不會", "可能是 G6PD 缺乏：NADPH 不足 → 還原態 glutathione 不足 → ROS 傷害紅血球膜而溶血"], "ans": "D", "expl": "G6PD 缺乏的人吃蠶豆或吸入蠶豆花粉會溶血，稱為蠶豆症；機轉是 NADPH ↓ → GSH ↓ → ROS ↑ → 紅血球膜受損 → 溶血（依簡報）。G6PD 基因在 X 染色體；誘發因素還有氧化性 藥物和感染，感染是最常見的誘發因素（合記 p.168）。"}, {"id": "ch7_glycogen_ppp_39", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 39, "q": "一名幼兒反覆發生嚴重細菌感染並形成肉芽腫，吞噬細胞的呼吸爆發功能異常。最可能缺乏哪一 個酵素？", "options": ["G6PD", "Myeloperoxidase", "NADPH oxidase", "NO synthase"], "ans": "C", "expl": "NADPH oxidase 突變 → 活性下降 → 慢性肉芽腫病（CGD）（依簡報）。NADPH oxidase 在 呼吸爆發中把 O₂ 還原成超氧；合記也提到缺乏 myeloperoxidase 並不會增加感染風險（合 記 p.165）。"}, {"id": "ch7_glycogen_ppp_40", "cat": "肝醣代謝與戊糖磷酸途徑", "source": "ch7_glycogen_ppp", "num": 40, "q": "關於 NO synthase（NOS）的反應，下列何者正確？", "options": ["L-citrulline ＋ NADH → L-arginine ＋ NO", "L-arginine ＋ NADPH ＋ O₂ → L-citrulline ＋ NO", "L-ornithine ＋ NADPH → L-arginine ＋ NO", "L-arginine ＋ ATP → urea ＋ NO"], "ans": "B", "expl": "NOS 以 L-arginine、NADPH、O₂ 為受質，產生 L-citrulline 和 NO（依簡報；合記 p.166）。 NO 能使平滑肌放鬆、防止血小板凝集、當腦中的神經傳導物質，並參與巨噬細胞殺菌與 殺腫瘤（依簡報）。"}];
+
+const CATS = [...new Set(QUESTIONS.map(q => q.cat))];
+const KEYS = ['A', 'B', 'C', 'D'];
+
+let mode = 'practice';
+let currentList = [];
+let idx = 0;
+let answers = {}; // id -> chosen letter
+
+let wrongSet = new Set(JSON.parse(localStorage.getItem('bc_wrong') || '[]'));
+let favSet = new Set(JSON.parse(localStorage.getItem('bc_fav') || '[]'));
+
+function saveSets() {
+  localStorage.setItem('bc_wrong', JSON.stringify([...wrongSet]));
+  localStorage.setItem('bc_fav', JSON.stringify([...favSet]));
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById('statTotal').textContent = QUESTIONS.length;
+  document.getElementById('statWrong').textContent = wrongSet.size;
+  document.getElementById('statFav').textContent = favSet.size;
+}
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('modePractice').classList.toggle('active', m === 'practice');
+  document.getElementById('modeExam').classList.toggle('active', m === 'exam');
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  html.setAttribute('data-theme', next);
+  document.getElementById('themeBtn').textContent = next === 'light' ? '🌙' : '☀️';
+  localStorage.setItem('bc_theme', next);
+}
+
+function renderCats() {
+  const grid = document.getElementById('catGrid');
+  grid.innerHTML = CATS.map(c => {
+    const count = QUESTIONS.filter(q => q.cat === c).length;
+    return `<button class="cat-btn" onclick="startCat('${c}')">
+      <div class="title">${c}</div>
+      <div class="meta">${count} 題 · 含完整解析</div>
+    </button>`;
+  }).join('');
+}
+
+function showView(v) {
+  ['homeView', 'quizView', 'resultView'].forEach(id => {
+    document.getElementById(id).classList.toggle('hidden', id !== v);
+  });
+}
+
+function goHome() {
+  showView('homeView');
+  updateStats();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(list) {
+  if (!list.length) { alert('目前沒有題目可練習！'); return; }
+  currentList = list;
+  idx = 0;
+  answers = {};
+  showView('quizView');
+  renderQ();
+}
+
+function startCat(cat) { startQuiz(QUESTIONS.filter(q => q.cat === cat)); }
+function startAll() { startQuiz(QUESTIONS); }
+function startRandom(n) { startQuiz(shuffle(QUESTIONS).slice(0, n)); }
+function startWrong() { startQuiz(QUESTIONS.filter(q => wrongSet.has(q.id))); }
+function startFav() { startQuiz(QUESTIONS.filter(q => favSet.has(q.id))); }
+
+function renderQ() {
+  const q = currentList[idx];
+  document.getElementById('qCat').textContent = q.cat;
+  document.getElementById('qCounter').textContent = `${idx + 1} / ${currentList.length}`;
+  document.getElementById('progressBar').style.width = `${((idx + 1) / currentList.length) * 100}%`;
+  document.getElementById('qText').textContent = `${q.num}. ${q.q}`;
+
+  const chosen = answers[q.id];
+  const optsBox = document.getElementById('optsBox');
+  optsBox.innerHTML = q.options.map((opt, i) => {
+    const k = KEYS[i];
+    let cls = 'opt-btn';
+    if (mode === 'practice' && chosen) {
+      if (k === q.ans) cls += ' correct';
+      else if (k === chosen && chosen !== q.ans) cls += ' wrong';
+    } else if (chosen === k) {
+      cls += ' selected';
+    }
+    return `<button class="${cls}" ${mode === 'practice' && chosen ? 'disabled' : ''} onclick="choose('${k}')">
+      <span class="opt-key">${k}</span><span>${opt}</span>
+    </button>`;
+  }).join('');
+
+  const explBox = document.getElementById('explBox');
+  if (mode === 'practice' && chosen) {
+    const isOk = chosen === q.ans;
+    explBox.innerHTML = `<strong>${isOk ? '✅ 答對了！' : '❌ 答錯了，正確答案是 ' + q.ans}</strong><br>${q.expl || '無額外解析'}`;
+    explBox.classList.remove('hidden');
+  } else {
+    explBox.classList.add('hidden');
+  }
+
+  document.getElementById('prevBtn').disabled = idx === 0;
+  const isLast = idx === currentList.length - 1;
+  document.getElementById('nextBtn').classList.toggle('hidden', isLast && mode === 'exam');
+  document.getElementById('nextBtn').disabled = isLast && mode === 'practice';
+  document.getElementById('submitBtn').classList.toggle('hidden', !(isLast && mode === 'exam'));
+  document.getElementById('favBtn').textContent = favSet.has(q.id) ? '★ 已收藏' : '☆ 收藏';
+}
+
+function choose(k) {
+  const q = currentList[idx];
+  answers[q.id] = k;
+  if (mode === 'practice') {
+    if (k === q.ans) wrongSet.delete(q.id);
+    else wrongSet.add(q.id);
+    saveSets();
+  }
+  renderQ();
+}
+
+function prevQ() { if (idx > 0) { idx--; renderQ(); } }
+function nextQ() { if (idx < currentList.length - 1) { idx++; renderQ(); } }
+
+function toggleFav() {
+  const q = currentList[idx];
+  if (favSet.has(q.id)) favSet.delete(q.id);
+  else favSet.add(q.id);
+  saveSets();
+  renderQ();
+}
+
+function submitExam() {
+  let ok = 0, bad = 0;
+  const reviewHtml = [];
+  currentList.forEach((q, i) => {
+    const chosen = answers[q.id];
+    const isOk = chosen === q.ans;
+    if (isOk) { ok++; wrongSet.delete(q.id); }
+    else { bad++; wrongSet.add(q.id); }
+    if (!isOk) {
+      reviewHtml.push(`<div class="card">
+        <div class="q-meta"><span class="badge">${q.cat}</span><span>第 ${i + 1} 題</span></div>
+        <div class="q-text">${q.num}. ${q.q}</div>
+        <div style="font-size:14px;color:var(--bad);">你的答案：${chosen || '未作答'}　｜　正確答案：<strong style="color:var(--ok);">${q.ans}</strong></div>
+        <div class="expl">${q.expl || ''}</div>
+      </div>`);
+    }
+  });
+  saveSets();
+  const score = Math.round((ok / currentList.length) * 100);
+  document.getElementById('resScore').textContent = score;
+  document.getElementById('resCorrect').textContent = ok;
+  document.getElementById('resWrong').textContent = bad;
+  document.getElementById('reviewList').innerHTML = reviewHtml.join('') || '<div class="card" style="text-align:center;">🎉 全部答對，太強了！</div>';
+  showView('resultView');
+}
+
+function renderSearch() {
+  const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+  const box = document.getElementById('searchResults');
+  if (!kw) { box.innerHTML = ''; return; }
+  const hits = QUESTIONS.filter(q =>
+    q.q.toLowerCase().includes(kw) ||
+    q.options.some(o => o.toLowerCase().includes(kw)) ||
+    (q.expl || '').toLowerCase().includes(kw)
+  ).slice(0, 15);
+  if (!hits.length) { box.innerHTML = '<div style="font-size:13px;color:var(--muted);">找不到符合的題目</div>'; return; }
+  box.innerHTML = hits.map(q => `<div style="padding:10px;border-top:1px solid var(--border);font-size:14px;">
+    <span class="badge" style="font-size:11px;">${q.cat} #${q.num}</span>
+    <div style="margin:4px 0;font-weight:600;">${q.q}</div>
+    <div style="font-size:13px;color:var(--accent);">答案：${q.ans} · ${q.expl}</div>
+  </div>`).join('');
+}
+
+// Init
+if (localStorage.getItem('bc_theme') === 'dark') {
+  document.documentElement.setAttribute('data-theme', 'dark');
+  document.getElementById('themeBtn').textContent = '☀️';
+}
+renderCats();
+updateStats();
+</script>
+</body>
+</html>
